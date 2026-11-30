@@ -128,6 +128,94 @@ import { ArrowUpRight } from '@lucide/astro';
       ))}
     </div>
 
+
+    <!-- PUNTOS DE VENTA OFICIALES -->
+    <div class="sales-section">
+      <div class="sales-heading">
+        <span class="eyebrow">
+          <span></span>
+          ADQUIERE TUS ENTRADAS
+        </span>
+
+        <h3>Compra tus boletos <span>en:</span></h3>
+
+        <p>
+          También puedes adquirir tus entradas directamente
+          en nuestros puntos de venta oficiales.
+        </p>
+      </div>
+
+      <div class="sales-grid">
+        <!-- JR TICKET: COMPRA EN LÍNEA -->
+        <a
+          href={buyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sales-card online"
+        >
+          <div class="sales-logo jr-logo">
+            JR<span>ticket</span>
+          </div>
+
+          <div class="sales-info">
+            <h4>JR Ticket</h4>
+            <span class="sales-status">COMPRA EN LÍNEA</span>
+          </div>
+
+          <span class="sales-arrow"> <ArrowUpRight /> </span>
+        </a>
+
+        <!-- EL SARAPE -->
+        <div class="sales-card">
+          <div class="sales-logo sarape-logo">
+            El Sarape
+          </div>
+
+          <div class="sales-info">
+            <h4>El Sarape</h4>
+            <span class="sales-status">PUNTO DE VENTA</span>
+          </div>
+
+          <span class="sales-arrow" aria-hidden="true">●</span>
+        </div>
+
+        <!-- J.R. OBREGÓN -->
+        <div class="sales-card">
+          <div class="sales-logo obregon-logo">
+            J.R.
+            <span>OBREGÓN</span>
+          </div>
+
+          <div class="sales-info">
+            <h4>J.R. Obregón</h4>
+            <span class="sales-status">PUNTO DE VENTA</span>
+          </div>
+
+          <span class="sales-arrow" aria-hidden="true">●</span>
+        </div>
+
+        <!-- MAZDA SALTILLO -->
+        <div class="sales-card">
+          <div class="sales-logo mazda-logo">
+            ◉ MAZDA
+            <span>SALTILLO</span>
+          </div>
+
+          <div class="sales-info">
+            <h4>Mazda Saltillo</h4>
+            <span class="sales-status">PUNTO DE VENTA</span>
+          </div>
+
+          <span class="sales-arrow" aria-hidden="true">●</span>
+        </div>
+      </div>
+
+      <div class="sales-footer">
+        <span class="sales-footer-dot"></span>
+        Adquiere tus boletos en línea o en cualquiera de nuestros puntos de venta.
+      </div>
+    </div>
+
     <!-- NOTA -->
     <!-- <p class="tickets-note">{note}</p> -->
 
@@ -599,4 +687,189 @@ import { ArrowUpRight } from '@lucide/astro';
       text-align: center;
     }
   }
+
+
+  /* PUNTOS DE VENTA OFICIALES */
+
+  .sales-section {
+    margin-top: 55px;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .sales-heading {
+    margin-bottom: 28px;
+  }
+
+  .sales-heading h3 {
+    margin-top: 15px;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    text-transform: uppercase;
+  }
+
+  .sales-heading h3 span {
+    color: #f17a32;
+  }
+
+  .sales-heading p {
+    max-width: 600px;
+    margin-top: 10px;
+    color: #a99c94;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .sales-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sales-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    color: white;
+    background: rgba(255, 255, 255, 0.035);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .sales-card.online:hover {
+    transform: translateY(-3px);
+    border-color: rgba(241, 122, 50, 0.4);
+    background: rgba(241, 122, 50, 0.07);
+  }
+
+  .sales-logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 75px;
+    min-height: 55px;
+    text-align: center;
+    font-weight: 900;
+  }
+
+  .jr-logo {
+    color: #ed382f;
+    font-size: 29px;
+    font-style: italic;
+    text-shadow: 1px 2px #fff;
+  }
+
+  .jr-logo span {
+    color: #3280ee;
+    font-size: 12px;
+    text-shadow: none;
+  }
+
+  .sarape-logo {
+    color: #3982ff;
+    font-size: 19px;
+    font-style: italic;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .obregon-logo {
+    color: #ef3737;
+    font-size: 29px;
+    font-style: italic;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .obregon-logo span {
+    color: white;
+    font-size: 9px;
+    text-shadow: none;
+    letter-spacing: 1px;
+  }
+
+  .mazda-logo {
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .mazda-logo span {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .sales-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sales-info h4 {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .sales-status {
+    display: block;
+    margin-top: 7px;
+    color: #f17a32;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+  }
+
+  .sales-arrow {
+    flex-shrink: 0;
+    color: #f17a32;
+    font-size: 17px;
+  }
+
+  .sales-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    color: #9c9088;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .sales-footer-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f17a32;
+  }
+
+  @media (max-width: 600px) {
+    .sales-section {
+      margin-top: 45px;
+      padding: 23px 16px;
+    }
+
+    .sales-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sales-card {
+      min-height: 85px;
+    }
+
+    .sales-logo {
+      width: 65px;
+    }
+  }
+
 </style>

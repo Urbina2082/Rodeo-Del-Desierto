@@ -1,0 +1,875 @@
+---
+interface Ticket {
+  name: string;
+  general: string;
+  butaca: string;
+}
+
+interface VipTable {
+  name: string;
+  price: string;
+  description: string;
+  extra?: string;
+}
+
+interface Props {
+  title?: string;
+  phase?: string;
+  tickets?: Ticket[];
+  tables?: VipTable[];
+  note?: string;
+  buyUrl?: string;
+  buyText?: string;
+}
+
+const {
+  title = 'Costo de boletos',
+  phase = 'Primera fase',
+
+  tickets = [
+    { name: 'Adultos', general: '$300', butaca: '$350' },
+    { name: 'Niños', general: '$200', butaca: '$250' },
+  ],
+
+  tables = [
+    {
+      name: 'Mesa VIP Oro',
+      price: '$4,000',
+      description: 'Mesa con 4 sillas',
+    },
+    {
+      name: 'Mesa VIP Diamante',
+      price: '$6,000',
+      description: 'Mesa con 4 sillas',
+      extra: 'Incluye 1 regalo por persona',
+    },
+  ],
+
+  note = 'Precios sujetos a disponibilidad.',
+  buyUrl = 'https://jrticket.tickesoft.com/eventos/rodeo-saltillo-2026',
+  buyText = 'Compra tus boletos',
+} = Astro.props;
+
+import { ArrowUpRight } from '@lucide/astro';
+---
+
+<section class="tickets-section">
+  <div class="tickets-container">
+    <!-- BOLETOS GENERALES -->
+    <article class="ticket-card">
+      <div class="card-heading">
+        <div>
+          <span class="card-label">ACCESO AL EVENTO</span>
+          <h3>Boletos</h3>
+        </div>
+
+        <span class="phase">{phase}</span>
+      </div>
+
+      <div class="ticket-table">
+        <div class="table-header">
+          <span>TIPO</span>
+          <span>GENERAL</span>
+          <span>BUTACA</span>
+        </div>
+
+        {tickets.map((ticket) => (
+          <div class="ticket-row">
+            <span class="ticket-name">{ticket.name}</span>
+            <span class="ticket-price">{ticket.general}</span>
+            <span class="ticket-price">{ticket.butaca}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- BOTÓN DE COMPRA -->
+      <a href={buyUrl} target="_blank" rel="noopener noreferrer" class="buy-button">
+        <span>{buyText}</span>
+        <span class="buy-icon">
+          <ArrowUpRight />
+        </span>
+      </a>
+
+      <p class="secure-text">
+        <span class="secure-dot"></span>
+        Compra tus entradas a través de JR Ticket
+      </p>
+    </article>
+
+    <!-- MESAS VIP -->
+    <div class="vip-heading">
+      <h3>
+        Mesas <span>VIP</span>
+      </h3>
+    </div>
+
+    <div class="vip-grid">
+      {tables.map((table, index) => (
+        <article class="vip-card">
+          <div class="vip-number">0{index + 1}</div>
+
+          <span class="vip-label">EXPERIENCIA VIP</span>
+
+          <h4>{table.name}</h4>
+
+          <div class="vip-price">{table.price}</div>
+
+          <p class="vip-description">{table.description}</p>
+
+          {table.extra && <p class="vip-extra">{table.extra}</p>}
+
+          <a href={buyUrl} target="_blank" rel="noopener noreferrer" class="vip-buy">
+            CONSULTAR Y COMPRAR
+            <span>
+              <ArrowUpRight />
+            </span>
+          </a>
+        </article>
+      ))}
+    </div>
+
+
+    <!-- PUNTOS DE VENTA OFICIALES -->
+    <div class="sales-section">
+      <div class="sales-heading">
+        <span class="eyebrow">
+          <span></span>
+          ADQUIERE TUS ENTRADAS
+        </span>
+
+        <h3>Compra tus boletos <span>en:</span></h3>
+
+        <p>
+          También puedes adquirir tus entradas directamente
+          en nuestros puntos de venta oficiales.
+        </p>
+      </div>
+
+      <div class="sales-grid">
+        <!-- JR TICKET: COMPRA EN LÍNEA -->
+        <a
+          href={buyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sales-card online"
+        >
+          <div class="sales-logo jr-logo">
+            JR<span>ticket</span>
+          </div>
+
+          <div class="sales-info">
+            <h4>JR Ticket</h4>
+            <span class="sales-status">COMPRA EN LÍNEA</span>
+          </div>
+
+          <span class="sales-arrow">↗</span>
+        </a>
+
+        <!-- EL SARAPE -->
+        <div class="sales-card">
+          <div class="sales-logo sarape-logo">
+            El Sarape
+          </div>
+
+          <div class="sales-info">
+            <h4>El Sarape</h4>
+            <span class="sales-status">PUNTO DE VENTA</span>
+          </div>
+
+          <span class="sales-arrow" aria-hidden="true">●</span>
+        </div>
+
+        <!-- J.R. OBREGÓN -->
+        <div class="sales-card">
+          <div class="sales-logo obregon-logo">
+            J.R.
+            <span>OBREGÓN</span>
+          </div>
+
+          <div class="sales-info">
+            <h4>J.R. Obregón</h4>
+            <span class="sales-status">PUNTO DE VENTA</span>
+          </div>
+
+          <span class="sales-arrow" aria-hidden="true">●</span>
+        </div>
+
+        <!-- MAZDA SALTILLO -->
+        <div class="sales-card">
+          <div class="sales-logo mazda-logo">
+            ◉ MAZDA
+            <span>SALTILLO</span>
+          </div>
+
+          <div class="sales-info">
+            <h4>Mazda Saltillo</h4>
+            <span class="sales-status">PUNTO DE VENTA</span>
+          </div>
+
+          <span class="sales-arrow" aria-hidden="true">●</span>
+        </div>
+      </div>
+
+      <div class="sales-footer">
+        <span class="sales-footer-dot"></span>
+        Adquiere tus boletos en línea o en cualquiera de nuestros puntos de venta.
+      </div>
+    </div>
+
+    <!-- NOTA -->
+    <!-- <p class="tickets-note">{note}</p> -->
+
+    <!-- CTA FINAL -->
+    <div class="final-cta">
+      <div>
+        <span>NO TE QUEDES FUERA</span>
+        <h3>Vive la experiencia.</h3>
+      </div>
+
+      <a href={buyUrl} target="_blank" rel="noopener noreferrer" class="final-button">
+        COMPRAR BOLETOS <ArrowUpRight />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tickets-section {
+    position: relative;
+    overflow: hidden;
+
+    color: #fff;
+  }
+
+  .tickets-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(255, 255, 255, 0.025) 36px,
+      transparent 38px
+    );
+  }
+
+  .tickets-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  /* ENCABEZADOS */
+
+  .section-heading {
+    margin-bottom: 38px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #f47a2b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
+
+  .eyebrow span {
+    width: 35px;
+    height: 3px;
+    border-radius: 5px;
+    background: #f47a2b;
+  }
+
+  .section-heading h2 {
+    margin: 18px 0 12px;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+  }
+
+  .section-heading p {
+    max-width: 550px;
+    color: #aaa09a;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* TARJETAS */
+
+  .ticket-card,
+  .vip-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .ticket-card {
+    padding: 32px;
+  }
+
+  .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .card-label,
+  .vip-label {
+    color: #e8752c;
+    background-image: var(--bg-image-hero);
+    background-size: cover;
+    background-position: center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+  }
+
+  .card-heading h3,
+  .vip-heading h3 {
+    margin-top: 7px;
+    font-family: 'Anton', sans-serif;
+    font-size: 32px;
+    text-transform: uppercase;
+  }
+
+  .phase {
+    padding: 10px 17px;
+    border: 1px solid rgba(242, 113, 43, 0.35);
+    border-radius: 30px;
+    color: #f28a45;
+    background: rgba(242, 113, 43, 0.08);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* TABLA DE PRECIOS */
+
+  .ticket-table {
+    width: 100%;
+  }
+
+  .table-header,
+  .ticket-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .table-header {
+    padding: 0 12px 16px;
+    color: #a69b94;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .ticket-row {
+    padding: 19px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .ticket-name {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .ticket-price {
+    color: #f28a45;
+    background-image: var(--bg-image-hero);
+    background-size: cover;
+    background-position: center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: clamp(20px, 3vw, 29px);
+    font-weight: 800;
+  }
+
+  /* BOTÓN DE COMPRA */
+
+  .buy-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    margin-top: 28px;
+    padding: 19px 23px;
+    border: 1px solid rgba(255, 128, 55, 0.5);
+    border-radius: 15px;
+    color: white;
+    background: linear-gradient(110deg, #e85d19, #a9360d);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .buy-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(232, 93, 25, 0.25);
+    background: linear-gradient(110deg, #ff782e, #c44813);
+  }
+
+  .buy-icon {
+    font-size: 23px;
+  }
+
+  .secure-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 17px;
+    color: #9b8d84;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .secure-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e8752c;
+  }
+
+  /* VIP */
+
+  .vip-heading {
+    margin: 65px 0 28px;
+  }
+
+  .vip-heading h3 {
+    font-size: 40px;
+  }
+
+  .vip-heading h3 span {
+    color: #f17a32;
+  }
+
+  .vip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .vip-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .vip-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(241, 122, 50, 0.5);
+  }
+
+  .vip-number {
+    position: absolute;
+    top: 14px;
+    right: 25px;
+    color: rgba(255, 255, 255, 0.045);
+    font-family: 'Anton', sans-serif;
+    font-size: 85px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .vip-card h4 {
+    position: relative;
+    margin-top: 16px;
+    font-family: 'Anton', sans-serif;
+    font-size: 27px;
+    text-transform: uppercase;
+  }
+
+  .vip-price {
+    margin-top: 18px;
+    color: #f17a32;
+    background-image: var(--bg-image-hero);
+    background-size: cover;
+    background-position: center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: clamp(38px, 5vw, 54px);
+    font-weight: 900;
+    letter-spacing: -2px;
+  }
+
+  .vip-description {
+    margin-top: 8px;
+    color: #e1d8d2;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .vip-extra {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a99c94;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .vip-buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 14px 16px;
+    border: 1px solid rgba(241, 122, 50, 0.3);
+    border-radius: 12px;
+    color: #f28a45;
+    background: rgba(241, 122, 50, 0.07);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .vip-buy:hover {
+    color: white;
+    background: #c94d19;
+    border-color: #c94d19;
+  }
+
+  .vip-buy span {
+    font-size: 19px;
+  }
+
+  /* NOTA */
+
+  .tickets-note {
+    margin-top: 25px;
+    color: #84766e;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* CTA FINAL */
+
+  .final-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 55px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    backdrop-filter: blur(4px);
+    background: rgb(255, 255, 255, 0.01);
+  }
+
+  .final-cta div > span {
+    color: #f17a32;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  .final-cta h3 {
+    margin-top: 7px;
+    font-family: 'Anton', sans-serif;
+    font-size: 30px;
+    text-transform: uppercase;
+  }
+
+  .final-button {
+    flex-shrink: 0;
+    padding: 16px 23px;
+    border-radius: 12px;
+    color: white;
+    background: #492310;
+    background-image: var(--bg-image-hero);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .final-button:hover {
+    background: #ff782e;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(232, 93, 25, 0.2);
+  }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 600px) {
+    .ticket-card {
+      padding: 22px 16px;
+      border-radius: 20px;
+    }
+
+    .card-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-bottom: 25px;
+    }
+
+    .table-header,
+    .ticket-row {
+      grid-template-columns: 1.05fr 1fr 1fr;
+      gap: 5px;
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+
+    .table-header {
+      font-size: 9px;
+      letter-spacing: 0.8px;
+    }
+
+    .ticket-name {
+      font-size: 12px;
+    }
+
+    .ticket-price {
+      font-size: 21px;
+    }
+
+    .vip-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vip-card {
+      padding: 26px 23px;
+    }
+
+    .vip-heading {
+      margin-top: 48px;
+    }
+
+    .final-cta {
+      align-items: stretch;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .final-button {
+      text-align: center;
+    }
+  }
+
+
+  /* PUNTOS DE VENTA OFICIALES */
+
+  .sales-section {
+    margin-top: 55px;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .sales-heading {
+    margin-bottom: 28px;
+  }
+
+  .sales-heading h3 {
+    margin-top: 15px;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    text-transform: uppercase;
+  }
+
+  .sales-heading h3 span {
+    color: #f17a32;
+  }
+
+  .sales-heading p {
+    max-width: 600px;
+    margin-top: 10px;
+    color: #a99c94;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .sales-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sales-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    color: white;
+    background: rgba(255, 255, 255, 0.035);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .sales-card.online:hover {
+    transform: translateY(-3px);
+    border-color: rgba(241, 122, 50, 0.4);
+    background: rgba(241, 122, 50, 0.07);
+  }
+
+  .sales-logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 75px;
+    min-height: 55px;
+    text-align: center;
+    font-weight: 900;
+  }
+
+  .jr-logo {
+    color: #ed382f;
+    font-size: 29px;
+    font-style: italic;
+    text-shadow: 1px 2px #fff;
+  }
+
+  .jr-logo span {
+    color: #3280ee;
+    font-size: 12px;
+    text-shadow: none;
+  }
+
+  .sarape-logo {
+    color: #3982ff;
+    font-size: 19px;
+    font-style: italic;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .obregon-logo {
+    color: #ef3737;
+    font-size: 29px;
+    font-style: italic;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .obregon-logo span {
+    color: white;
+    font-size: 9px;
+    text-shadow: none;
+    letter-spacing: 1px;
+  }
+
+  .mazda-logo {
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .mazda-logo span {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .sales-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sales-info h4 {
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .sales-status {
+    display: block;
+    margin-top: 7px;
+    color: #f17a32;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+  }
+
+  .sales-arrow {
+    flex-shrink: 0;
+    color: #f17a32;
+    font-size: 17px;
+  }
+
+  .sales-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    color: #9c9088;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .sales-footer-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f17a32;
+  }
+
+  @media (max-width: 600px) {
+    .sales-section {
+      margin-top: 45px;
+      padding: 23px 16px;
+    }
+
+    .sales-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sales-card {
+      min-height: 85px;
+    }
+
+    .sales-logo {
+      width: 65px;
+    }
+  }
+
+</style>
