@@ -1,0 +1,52 @@
+<section id="logomask">
+  <picture >
+    <img
+      src="Logo_Rodeo_Desierto_Super_Bull.avif"
+      alt="Experiencia Rodeo del Desierto"
+      class="w-[380px] absolute fit-object z-1 translate-x-[-50%] top-12 left-[50%]"
+      id="logo"
+    />
+    <img
+      src="web2.jpg"
+      alt="Experiencia Rodeo del Desierto"
+      class="w-full h-full object-cover scale-125"
+      id="rodeo-photo"
+    />
+  </picture>
+</section>
+
+<style> 
+  #lgogomask {
+    background-color: #ffffff;
+    mask-image: url('/Logo_Rodeo_Desierto_Super_Bull.avif');
+    mask-position: center 25%;
+    mask-repeat: no-repeat;
+    mask-size: clamp(18000vh, 35000%, 0vh);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      scrub: 1,
+    },
+  });
+
+  tl.to('#rodeo-photo', {
+    scale: 1,
+    duration: 0.0101,
+    ease: 'power1.out',
+  })
+    .to('#logo', {
+      opacity: -30,
+      duration: 0.1,
+    })
+    .to('#logomask', {
+      maskSize: "clamp(100vh, 100%, 50vh)",
+      duration: 0.0051,
+    });
+</script> 

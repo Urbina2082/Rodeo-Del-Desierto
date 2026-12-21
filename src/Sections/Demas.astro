@@ -1,0 +1,672 @@
+---
+const ganaderias = [
+  {
+    nombre: 'Ganadería La Herradura',
+    logo: '/herraduera.avif',
+  },
+  {
+    nombre: 'Ganadería Rancho Santa Mónica',
+    logo: '/monica.avif',
+  },
+];
+
+const artistas = ['/Vadena.avif', '/faros.avif'];
+
+import InitSection from '../components/InitSection.astro';
+---
+
+<!-- CONTENEDOR GENERAL -->
+<section class="participaciones" id="kids">
+  <!-- GANADERÍAS -->
+  <div class="participacion-section">
+    <InitSection
+      sub="GANADERÍAS PARTICIPANTES"
+      title="LOS MEJORES GANADEROS"
+      description="Conoce a las ganaderías que estarán presentes en el evento, cada una con su propia historia y tradición."
+    />
+
+    <div class="ganaderias-grid">
+      {ganaderias.map((ganaderia) => (
+        <article class="ganaderia">
+          <div class="ganaderia-logo">
+            <img src={ganaderia.logo} alt={ganaderia.nombre} />
+          </div>
+
+          <h3>{ganaderia.nombre}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="section-separator"></div>
+
+  <!-- MÚSICA EN VIVO -->
+
+  <div class="artistas-list">
+    <InitSection
+      sub=""
+      title="ARTISTAS INVITADOS"
+      description="Disfruta de la mejor música en vivo con nuestros artistas invitados, quienes pondrán el ambiente perfecto para esta gran experiencia."
+    />
+    {artistas.map((artista, index) => {
+      const nombres = ['Ángel Baena', 'Los Faros del Norte', 'Río Texas'];
+
+      return (
+        <article class="artista">
+          <span class="artista-number">{String(index + 1).padStart(2, '0')}</span>
+
+          <div class="artista-content">
+            <img src={artista} alt={nombres[index]} />
+            <h3>{nombres[index]}</h3>
+          </div>
+
+          <span class="artista-line"></span>
+        </article>
+      );
+    })}
+  </div>
+  <br />
+  <br />
+  <br />
+  <br />
+
+  <!-- RODEO KIDS -->
+  <article class="kids-show">
+    <div class="kids-glow"></div>
+
+    <div class="kids-logo">
+      <img src="kids.avif" alt="Rodeo del Desierto Kids" loading="lazy" />
+    </div>
+
+    <div class="kids-info">
+      <div class="show-category">
+        <span></span>
+        UNA EXPERIENCIA PARA LOS PEQUEÑOS
+      </div>
+
+      <h3>¡La diversión también está en la arena!</h3>
+
+      <p>Un espacio lleno de emoción y diversión para disfrutar en familia.</p>
+
+      <div class="kids-schedule">
+        <div class="schedule-time">
+          <span>HORARIO</span>
+          <strong>
+            5:00 <small>PM</small>
+          </strong>
+        </div>
+
+        <!-- <div class="schedule-status">
+          <span class="status-dot"></span>
+          HORARIO POR CONFIRMAR
+        </div> -->
+      </div>
+    </div>
+
+    <div class="kids-decoration" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path
+          d="M15 50h70M50 15v70M25 25l50 50M75 25 25 75"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  </article>
+</section>
+
+<style>
+  /* =================================
+           CONTENEDOR GENERAL
+        ================================= */
+
+  .participaciones {
+    width: 100%;
+    padding: 80px 6px;
+    color: #f5eee4;
+  }
+
+  .participacion-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-kicker {
+    color: #d98a36;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+  }
+
+  .participacion-section h2 {
+    margin: 14px 0 10px;
+    color: #f5eee4;
+    font-size: clamp(30px, 5vw, 54px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1.5px;
+  }
+
+  .participacion-section h2 span {
+    color: #d98a36;
+  }
+
+  .section-description {
+    color: #b9afa2;
+    font-size: 14px;
+    margin-bottom: 45px;
+  }
+
+  /* =================================
+           GANADERÍAS
+        ================================= */
+
+  .ganaderias-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px;
+    max-width: 850px;
+    margin: auto;
+  }
+
+  .ganaderia {
+    text-align: center;
+  }
+
+  .ganaderia-logo {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .ganaderia-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px #0008);
+    transition: transform 0.35s ease;
+  }
+
+  .ganaderia:hover .ganaderia-logo img {
+    transform: scale(1.06);
+  }
+
+  .ganaderia h3 {
+    color: #f5eee4;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* =================================
+           SEPARADOR
+        ================================= */
+
+  .section-separator {
+    width: min(300px, 60%);
+    height: 1px;
+    margin: 85px auto;
+    background: linear-gradient(90deg, transparent, #bd772f, transparent);
+  }
+
+  /* =================================
+           MÚSICA EN VIVO
+        ================================= */
+
+  /* =================================
+     ARTISTAS INVITADOS
+  ================================= */
+
+  .artistas-list {
+    width: 100%;
+    max-width: 850px;
+    margin: 45px auto 0;
+    padding: 0 25px;
+    box-sizing: border-box;
+  }
+
+  .artista {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+    align-items: center;
+    gap: 25px;
+    padding: 28px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    box-sizing: border-box;
+  }
+
+  .artista:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+  }
+
+  /* NÚMERO */
+
+  .artista-number {
+    color: rgb(250, 83, 33);
+    font-size: 22px;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  /* CONTENIDO DEL ARTISTA */
+
+  .artista-content {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  /* LOGOS */
+
+  .artista-content img {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: 125px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+  }
+
+  .artista:hover .artista-content img {
+    transform: scale(1.04);
+  }
+
+  /* NOMBRES */
+
+  .artista-content h3 {
+    width: 100%;
+    margin: 0;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* LÍNEA */
+
+  .artista-line {
+    display: none;
+  }
+
+  /* =================================
+     TABLET
+  ================================= */
+
+  @media (max-width: 768px) {
+    .artistas-list {
+      max-width: 650px;
+      padding: 0 20px;
+      margin-top: 30px;
+    }
+
+    .artista {
+      gap: 15px;
+      padding: 24px 8px;
+    }
+
+    .artista-content img {
+      max-width: 300px;
+      height: 115px;
+    }
+
+    .artista-content h3 {
+      font-size: 19px;
+    }
+  }
+
+  /* =================================
+     CELULAR
+  ================================= */
+
+  @media (max-width: 480px) {
+    .artistas-list {
+      width: 100%;
+      max-width: 100%;
+      padding: 0 12px;
+      margin: 25px auto 0;
+    }
+
+    .artista {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 10px;
+      padding: 22px 5px;
+    }
+
+    .artista-number {
+      font-size: 16px;
+    }
+
+    .artista-content {
+      gap: 9px;
+      padding: 0 5px;
+    }
+
+    .artista-content img {
+      width: 100%;
+      max-width: 280px;
+      height: 105px;
+      object-position: center;
+    }
+
+    .artista-content h3 {
+      font-size: 17px;
+      letter-spacing: 1px;
+      line-height: 1.35;
+    }
+  }
+
+  /* =================================
+     CELULARES PEQUEÑOS
+  ================================= */
+
+  @media (max-width: 360px) {
+    .artistas-list {
+      padding: 0 8px;
+    }
+
+    .artista {
+      grid-template-columns: 25px minmax(0, 1fr);
+      gap: 7px;
+      padding: 19px 3px;
+    }
+
+    .artista-content img {
+      height: 90px;
+    }
+
+    .artista-content h3 {
+      font-size: 15px;
+    }
+  }
+
+  /* =================================
+           RODEO KIDS
+        ================================= */
+
+  .kids-show {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(190px, 270px) minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+    margin: 12px auto 0;
+    padding: 32px 24px;
+    overflow: hidden;
+    border: 1px solid rgba(239, 160, 76, 0.28);
+    border-radius: 16px;
+    background: linear-gradient(105deg, rgba(239, 160, 76, 0.065), transparent 65%);
+  }
+
+  .kids-glow {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(239, 160, 76, 0.18);
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .kids-logo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .kids-logo img {
+    display: block;
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+    animation: kidsEntrance 0.8s ease both;
+  }
+
+  @keyframes kidsEntrance {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.94);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .kids-info {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .kids-info .show-category {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #d98a36;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  .show-category > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d98a36;
+    flex-shrink: 0;
+  }
+
+  .kids-info h3 {
+    margin: 13px 0 9px;
+    max-width: 400px;
+    color: #f5eee4;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.1;
+    font-weight: 950;
+  }
+
+  .kids-info p {
+    max-width: 380px;
+    margin: 0;
+    color: #b9afa2;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* HORARIO */
+
+  .kids-schedule {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .schedule-time {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .schedule-time > span {
+    color: #b9afa2;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .schedule-time strong {
+    color: #e99a49;
+    font-size: 32px;
+    font-weight: 950;
+    line-height: 1;
+  }
+
+  .schedule-time small {
+    font-size: 14px;
+  }
+
+  .schedule-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid rgba(239, 160, 76, 0.3);
+    border-radius: 5px;
+    color: #d98a36;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d98a36;
+    flex-shrink: 0;
+  }
+
+  /* DECORACIÓN */
+
+  .kids-decoration {
+    position: absolute;
+    right: -20px;
+    bottom: -30px;
+    width: 120px;
+    color: rgba(239, 160, 76, 0.12);
+    pointer-events: none;
+  }
+
+  .kids-decoration svg {
+    width: 100%;
+  }
+
+  /* =================================
+           MÓVIL
+        ================================= */
+
+  @media (max-width: 600px) {
+    .participaciones {
+      padding: 60px 20px;
+    }
+
+    .ganaderias-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .ganaderia-logo {
+      height: 175px;
+    }
+
+    .ganaderia h3 {
+      font-size: 17px;
+    }
+
+    .section-separator {
+      margin: 65px auto;
+    }
+
+    .artista {
+      gap: 15px;
+      padding: 20px 0;
+    }
+
+    .artista h3 {
+      font-size: 19px;
+    }
+
+    /* RODEO KIDS MÓVIL */
+
+    .kids-show {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+      padding: 24px 16px;
+      border-radius: 12px;
+    }
+
+    .kids-logo img {
+      max-width: min(250px, 90%);
+    }
+
+    .kids-info {
+      text-align: center;
+    }
+
+    .kids-info .show-category {
+      justify-content: center;
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .kids-info h3 {
+      margin: 12px auto 8px;
+      max-width: 310px;
+      font-size: 24px;
+    }
+
+    .kids-info p {
+      margin: 0 auto;
+      max-width: 290px;
+      font-size: 12px;
+    }
+
+    .kids-schedule {
+      justify-content: center;
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .schedule-time strong {
+      font-size: 28px;
+    }
+
+    .schedule-status {
+      font-size: 7px;
+    }
+
+    .kids-decoration {
+      width: 80px;
+    }
+  }
+
+  /* =================================
+           ACCESIBILIDAD
+        ================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+    .ganaderia-logo img,
+    .artista,
+    .kids-logo img {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

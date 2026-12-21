@@ -1,0 +1,275 @@
+---
+const patrocinadores = [{
+    nombre: 'Patrocinador 1',
+    logo: '/patrocinadores/pat1.avif',
+  },
+  {
+    nombre: 'Patrocinador 2',
+    logo: '/patrocinadores/pat2.avif',
+  },
+  {
+    nombre: 'Patrocinador 3',
+    logo: '/patrocinadores/pat3.avif',
+  },
+  {
+    nombre: 'Patrocinador 4',
+    logo: '/patrocinadores/pat4.avif',
+  },
+  {
+    nombre: 'Patrocinador 5',
+    logo: '/patrocinadores/pat5.avif',
+  },
+  {
+    nombre: 'Patrocinador 6',
+    logo: '/patrocinadores/pat6.avif',
+  },
+  {
+    nombre: 'Patrocinador 7',
+    logo: '/patrocinadores/pat7.avif',
+  },
+  {
+    nombre: 'Patrocinador 8',
+    logo: '/patrocinadores/pat8.avif',
+  },
+  {
+    nombre: 'Patrocinador 9',
+    logo: '/patrocinadores/pat9.avif',
+  },
+  {
+    nombre: 'Patrocinador 10',
+    logo: '/patrocinadores/pat10.avif',
+  },
+  {
+    nombre: 'Patrocinador 11',
+    logo: '/patrocinadores/pat11.avif',
+  },
+  {
+    nombre: 'Patrocinador 12',
+    logo: '/patrocinadores/pat12.avif',
+  },
+  {
+    nombre: 'Patrocinador 13',
+    logo: '/patrocinadores/pat13.avif',
+  },
+  {
+    nombre: 'Patrocinador 14',
+    logo: '/patrocinadores/pat14.avif',
+  },
+  {
+    nombre: 'Patrocinador 15',
+    logo: '/patrocinadores/pat15.avif',
+  },
+  {
+    nombre: 'Patrocinador 16',
+    logo: '/patrocinadores/pat16.avif',
+  },
+  {
+    nombre: 'Patrocinador 17',
+    logo: '/patrocinadores/pat17.avif',
+  },
+  {
+    nombre: 'Patrocinador 18',
+    logo: '/patrocinadores/pat18.avif',
+  },
+  {
+    nombre: 'Patrocinador 19',
+    logo: '/patrocinadores/pat19.avif',
+  },
+];
+
+import InitSection from '../components/InitSection.astro';
+--- 
+
+<section class="patrocinadores">
+
+  <div class="patrocinadores-header">
+    
+    <InitSection
+      sub="GRACIAS POR SER PARTE"
+      title="NUESTROS PATROCINADORES"
+      description="Las marcas que hacen posible esta gran experiencia."
+    />
+  </div>
+
+  <div class="patrocinadores-grid">
+    {patrocinadores.map((patrocinador) => (
+      <div class="patrocinador-item">
+        <img
+          src={patrocinador.logo}
+          alt={patrocinador.nombre}
+          loading="lazy"
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="patrocinadores-footer">
+    <span></span>
+    <p>GRACIAS POR APOYAR EL RODEO DEL DESIERTO</p>
+    <span></span>
+  </div>
+
+</section>
+
+<style>
+  .patrocinadores {
+    width: 100%;
+    padding: 75px 6%;
+    text-align: center;
+    color: #f5eee4;
+  }
+
+  .patrocinadores-header {
+    margin: 0 auto 45px;
+  }
+
+  .patrocinadores-kicker {
+    color: #d98a36;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+
+  .patrocinadores-header h2 {
+    margin: 14px 0 10px;
+    color: #f5eee4;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 950;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .patrocinadores-header h2 span {
+    color: #d98a36;
+  }
+
+  .patrocinadores-header p {
+    margin: 0;
+    color: #b9afa2;
+    font-size: 13px;
+  }
+
+  /* GRID AUTOMÁTICO */
+
+  .patrocinadores-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(145px, 100%), 1fr)
+    );
+    align-items: center;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* LOGOS */
+
+  .patrocinador-item {
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .patrocinador-item img {
+    display: block;
+    width: 100%;
+    max-width: 195px;
+    max-height: 95px;
+    object-fit: contain;
+   
+  
+    
+  }
+
+  .patrocinador-item:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  /* PIE */
+
+  .patrocinadores-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 40px;
+  }
+
+  .patrocinadores-footer span {
+    width: 55px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #bd772f
+    );
+  }
+
+  .patrocinadores-footer span:last-child {
+    transform: rotate(180deg);
+  }
+
+  .patrocinadores-footer p {
+    color: #d98a36;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .patrocinadores {
+      padding: 55px 20px;
+    }
+
+    .patrocinadores-header {
+      margin-bottom: 30px;
+    }
+
+    .patrocinadores-kicker {
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .patrocinadores-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .patrocinador-item {
+      min-height: 90px;
+      padding: 10px;
+    }
+
+    .patrocinador-item img {
+      max-width: 150px;
+      max-height: 95px;
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    .patrocinadores-footer {
+      gap: 8px;
+      margin-top: 30px;
+    }
+
+    .patrocinadores-footer p {
+      font-size: 7px;
+      letter-spacing: 1px;
+    }
+
+    .patrocinadores-footer span {
+      width: 25px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .patrocinador-item img {
+      transition: none;
+    }
+  }
+</style>

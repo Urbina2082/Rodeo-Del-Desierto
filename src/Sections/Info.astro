@@ -1,0 +1,458 @@
+---
+import InitSection from '../components/InitSection.astro';
+
+interface Props {
+  fecha?: string;
+  hora?: string;
+  ciudad?: string;
+  estado?: string;
+  lugar?: string;
+  mapsUrl?: string;
+}
+
+const {
+  fecha = '2026-12-27T18:00:00-06:00',
+  hora = '6:00 PM',
+  ciudad = 'Saltillo',
+  estado = 'Coahuila, México',
+  lugar = 'Lienzo Charro',
+  mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Lienzo+Charro+Saltillo+Coahuila+Mexico',
+} = Astro.props;
+
+const fechaEvento = new Date(fecha);
+const dia = fechaEvento.toLocaleDateString('es-MX', {
+  day: '2-digit',
+  timeZone: 'America/Monterrey',
+});
+const mes = fechaEvento.toLocaleDateString('es-MX', {
+  month: 'long',
+  timeZone: 'America/Monterrey',
+});
+const anio = fechaEvento.toLocaleDateString('es-MX', {
+  year: 'numeric',
+  timeZone: 'America/Monterrey',
+});
+---
+
+<div class="my-0 mx-5 sm:mx-20">
+  <InitSection
+    sub="27 DE DICIEMBRE · SALTILLO"
+    title="EL MOMENTO SE ACERCA"
+    description="La cuenta regresiva ha comenzado. Prepárate para vivir una experiencia llena de adrenalina, tradición y emoción en la arena."
+  />
+</div>
+<section class="event-card">
+  <!-- ENCABEZADO -->
+  <div class="event-header">
+    <span>INFORMACIÓN DEL EVENTO</span>
+    <span class="header-line"></span>
+    <span class="header-year">{anio}</span>
+  </div>
+
+  <!-- INFORMACIÓN PRINCIPAL -->
+  <div class="event-information">
+    <!-- FECHA -->
+    <div class="event-date">
+      <strong>{dia}</strong>
+      <div>
+        <span>{mes}</span>
+        <small>{anio}</small>
+      </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- LUGAR -->
+    <div class="event-data">
+      <span class="data-label">LUGAR DEL EVENTO</span>
+      <h2>{lugar}</h2>
+
+      <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="maps-link">
+        <span>VER UBICACIÓN</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M7 17 17 7M8 7h9v9"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- CIUDAD -->
+    <div class="event-data">
+      <span class="data-label">CIUDAD</span>
+      <h2>{ciudad}</h2>
+      <small>{estado}</small>
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- HORA -->
+    <div class="event-data">
+      <span class="data-label">HORA DEL EVENTO</span>
+      <h2>{hora}</h2>
+      <small>Hora local</small>
+    </div>
+  </div>
+</section>
+
+<style>
+  .event-card {
+    --orange: rgb(250, 83, 33);
+    --white-muted: rgba(255, 255, 255, 0.5);
+
+    width: calc(100% - 32px);
+    max-width: 700px;
+    box-sizing: border-box;
+    padding: 30px 25px;
+    margin: 1rem auto;
+    overflow: hidden;
+    color: #fff;
+    border: 1px solid rgba(239, 160, 76, 0.25);
+    border-radius: 18px;
+    background: linear-gradient(110deg, rgba(19, 10, 6, 0.258), rgba(38, 19, 10, 0.91));
+  }
+
+  @media (max-width: 600px) {
+    .event-card {
+      width: calc(100% - 40px);
+      max-width: 420px;
+      padding: 24px 18px;
+      margin: 1rem auto;
+    }
+  }
+
+  /* ENCABEZADO */
+
+  .event-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .header-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .header-year {
+    white-space: nowrap;
+  }
+
+  /* INFORMACIÓN */
+
+  .event-information {
+    display: grid;
+    grid-template-columns: 1.1fr 1px 1.5fr 1px 1fr 1px 0.9fr;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .event-date {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .event-date > strong {
+    color: var(--orange);
+    font-size: clamp(55px, 7vw, 80px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -4px;
+  }
+
+  .event-date div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .event-date div span {
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .event-date small {
+    color: var(--orange);
+  }
+
+  .separator {
+    width: 1px;
+    height: 58px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .event-data {
+    min-width: 0;
+  }
+
+  .data-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--white-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .event-data h2 {
+    margin: 0;
+    font-size: clamp(16px, 1.8vw, 23px);
+    line-height: 1.2;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  .event-data small {
+    display: block;
+    margin-top: 7px;
+    color: var(--white-muted);
+    font-size: 12px;
+  }
+
+  /* GOOGLE MAPS */
+
+  .maps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    color: var(--orange);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+
+  .maps-link svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  /* CONTADOR */
+
+  .event-countdown {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 23px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .countdown-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 10px var(--orange);
+  }
+
+  .countdown-numbers {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 3vw, 30px);
+  }
+
+  .countdown-unit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .countdown-unit strong {
+    color: var(--orange);
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown-unit span {
+    color: var(--white-muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+  }
+
+  .countdown-message {
+    margin: 0;
+    text-align: right;
+    color: var(--white-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  /* TABLET Y CELULAR */
+
+  @media (max-width: 700px) {
+    .event-card {
+      padding: 20px 16px;
+      border-radius: 14px;
+    }
+
+    .event-header {
+      margin-bottom: 23px;
+      font-size: 9px;
+      letter-spacing: 1.3px;
+    }
+
+    .event-information {
+      grid-template-columns: 1fr 1fr;
+      gap: 23px 16px;
+    }
+
+    .event-date {
+      grid-column: 1 / -1;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .event-date > strong {
+      font-size: 66px;
+    }
+
+    .separator {
+      display: none;
+    }
+
+    .event-data h2 {
+      font-size: 17px;
+    }
+
+    .data-label {
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .event-countdown {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 20px;
+    }
+
+    .countdown-numbers {
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .countdown-unit {
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .countdown-unit strong {
+      font-size: clamp(25px, 7vw, 34px);
+    }
+
+    .countdown-unit span {
+      font-size: 8px;
+    }
+
+    .countdown-message {
+      text-align: center;
+      font-size: 9px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .event-card {
+      padding: 16px 12px;
+    }
+
+    .countdown-unit strong {
+      font-size: 23px;
+    }
+
+    .countdown-unit span {
+      font-size: 7px;
+    }
+  }
+</style>
+
+<script>
+  function initCountdown() {
+    document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((counter) => {
+      if (counter.dataset.initialized) return;
+      counter.dataset.initialized = 'true';
+
+      const target = new Date(counter.dataset.countdown || '').getTime();
+
+      const elements = {
+        days: counter.querySelector('[data-days]'),
+        hours: counter.querySelector('[data-hours]'),
+        minutes: counter.querySelector('[data-minutes]'),
+        seconds: counter.querySelector('[data-seconds]'),
+      };
+
+      const message = counter.parentElement?.querySelector('[data-countdown-message]');
+
+      if (Number.isNaN(target)) return;
+
+      const update = () => {
+        const remaining = target - Date.now();
+
+        if (remaining <= 0) {
+          Object.values(elements).forEach((el) => {
+            if (el) el.textContent = '00';
+          });
+
+          if (message) message.textContent = '¡EL EVENTO HA COMENZADO!';
+          return false;
+        }
+
+        const values = {
+          days: Math.floor(remaining / 86400000),
+          hours: Math.floor((remaining / 3600000) % 24),
+          minutes: Math.floor((remaining / 60000) % 60),
+          seconds: Math.floor((remaining / 1000) % 60),
+        };
+
+        Object.entries(values).forEach(([key, value]) => {
+          const element = elements[key as keyof typeof elements];
+          if (element) element.textContent = String(value).padStart(2, '0');
+        });
+
+        return true;
+      };
+
+      if (update()) {
+        const timer = window.setInterval(() => {
+          if (!update()) window.clearInterval(timer);
+        }, 1000);
+      }
+    });
+  }
+
+  initCountdown();
+  document.addEventListener('astro:page-load', initCountdown);
+</script>

@@ -1,59 +1,197 @@
----
 
----
+<div class="countdown-section">
+  <div class="countdown-header">
+    <span class="countdown-dot"></span>
+    EL EVENTO SE ACERCA
+    <span class="countdown-dot"></span>
+  </div>
 
-<div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5 tracking-widest ">
-    <div class=" flex  gap-2 flex-col items-center border border-white/30 bg-white/3 backdrop-blur-sm rounded-2xl py-5 px-3   text-sm text-white/50" >
-        <span  id="day" class=" text-5xl font-bold bg-[image:var(--bg-image-hero)] bg-cover bg-center bg-clip-text  text-transparent">00</span>
-        DIAS      
-    </div> 
-    <div  class=" flex gap-2 flex-col items-center border border-white/30 bg-white/3  backdrop-blur-sm rounded-2xl py-5 px-3  text-sm text-white/50">
-        <span id="hour" class=" text-5xl font-bold bg-[image:var(--bg-image-hero)] bg-cover bg-center bg-clip-text  text-transparent">00</span>HORAS
-        
+  <div class="countdown-grid">
+    <div class="countdown-item">
+      <strong id="day">00</strong>
+      <span>DÍAS</span>
     </div>
-    <div  class=" flex gap-2 flex-col items-center border border-white/30 bg-white/3 backdrop-blur-sm rounded-2xl py-5 px-3   text-sm text-white/50 "> 
-        <span id="minute" class=" text-5xl font-bold bg-[image:var(--bg-image-hero)] bg-cover bg-center bg-clip-text  text-transparent">00</span>MINUTOS
-       
+
+    <div class="countdown-item">
+      <strong id="hour">00</strong>
+      <span>HORAS</span>
     </div>
-    <div  class=" flex gap-2 flex-col items-center border border-white/30 bg-white/3 backdrop-blur-sm rounded-2xl py-5 px-3   text-sm text-white/50"> <span id="second" class=" text-5xl font-bold bg-[image:var(--bg-image-hero)]  bg-cover bg-center bg-clip-text  text-transparent">00</span>SEGUNDOS
-       
+
+    <div class="countdown-item">
+      <strong id="minute">00</strong>
+      <span>MINUTOS</span>
     </div>
+
+    <div class="countdown-item">
+      <strong id="second">00</strong>
+      <span>SEGUNDOS</span>
+    </div>
+  </div>
+
+  <p class="countdown-footer" id="countdown-message">
+    LA ARENA NOS ESPERA
+  </p>
 </div>
 
+<style>
+  .countdown-section {
+    width: 100%;
+    padding: 24px 0;
+    color: white;
+    font-family: inherit;
+  }
 
+  .countdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
+
+  .countdown-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(250, 83, 33);
+    box-shadow: 0 0 12px rgb(250, 83, 33);
+    animation: countdownPulse 1.5s infinite;
+  }
+
+  @keyframes countdownPulse {
+    50% {
+      opacity: .35;
+      transform: scale(.75);
+    }
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 22px 8px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+  }
+
+  .countdown-item strong {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: rgb(250, 83, 33);
+  }
+
+  .countdown-item span {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .countdown-footer {
+    margin: 22px 0 0;
+    text-align: center;
+    color: #efa04c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
+
+  @media (max-width: 480px) {
+    .countdown-section {
+      padding: 18px 0;
+    }
+
+    .countdown-grid {
+      gap: 7px;
+    }
+
+    .countdown-item {
+      padding: 19px 3px;
+      gap: 7px;
+      border-radius: 11px;
+    }
+
+    .countdown-item strong {
+      font-size: clamp(25px, 8vw, 38px);
+    }
+
+    .countdown-item span {
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .countdown-header {
+      font-size: 9px;
+      margin-bottom: 17px;
+    }
+  }
+</style>
 
 <script>
-const countDownDate = new Date("December 27, 2026 18:00:00").getTime();
+  const countDownDate = new Date(
+    "December 27, 2026 18:00:00"
+  ).getTime();
 
-    const updateCountdown = () => {
-        const now = Date.now();
+  const updateCountdown = () => {
+    const now = Date.now();
+    const timeleft = countDownDate - now;
 
-        const timeleft = countDownDate - now ;
+    const day = document.getElementById("day");
+    const hour = document.getElementById("hour");
+    const minute = document.getElementById("minute");
+    const second = document.getElementById("second");
+    const message = document.getElementById("countdown-message");
 
-        if (timeleft < 0) {
-            clearInterval(timerInterval);
-           
-        } 
-        
-        
-       
-      const days = Math.floor(timeleft / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (timeleft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-      );
-      const minutes = Math.floor((timeleft % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((timeleft % (1000 * 60)) / 1000);
+    if (!day || !hour || !minute || !second) return;
 
-      document.getElementById("day").innerHTML = `${days} `;
-      document.getElementById("hour").innerHTML = `${hours} `;
-      document.getElementById("minute").innerHTML = `${minutes} `;
-      document.getElementById("second").innerHTML = `${seconds} `;
-    };
-    const timerInterval = setInterval(updateCountdown, 1000)
- 
+    if (timeleft <= 0) {
+      day.textContent = "00";
+      hour.textContent = "00";
+      minute.textContent = "00";
+      second.textContent = "00";
 
-   
+      if (message) {
+        message.textContent = "¡EL RODEO HA COMENZADO!";
+      }
 
+      clearInterval(timerInterval);
+      return;
+    }
 
+    const days = Math.floor(timeleft / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (timeleft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor(
+      (timeleft % (1000 * 60 * 60)) / (1000 * 60)
+    );
+    const seconds = Math.floor(
+      (timeleft % (1000 * 60)) / 1000
+    );
 
+    day.textContent = String(days).padStart(2, "0");
+    hour.textContent = String(hours).padStart(2, "0");
+    minute.textContent = String(minutes).padStart(2, "0");
+    second.textContent = String(seconds).padStart(2, "0");
+  };
+
+  updateCountdown();
+
+  const timerInterval = setInterval(updateCountdown, 1000);
 </script>

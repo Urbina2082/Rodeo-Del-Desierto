@@ -1,13 +1,32 @@
 ---
-const { Text,enlace } = Astro.props;
+const { Text, enlace } = Astro.props;
 ---
 
-<div class="">
-<a 
-  href={enlace} 
-  class="inline-block bg-[#f4682b] bg-cover bg-center text-black/70 font-bold  text-sm px-8 py-2 rounded-full shadow-lg hover:opacity-95 transition-opacity text-center uppercase"
-  style="background-image: linear-gradient(rgba(239, 105, 48, 0.85), rgba(181, 57, 3, 0.85)), url('/fondo.avif');"
->
-  {Text}
-</a>
+<div>
+  <a
+    href={enlace}
+    class="group relative inline-flex items-center justify-center gap-2
+    overflow-hidden rounded-full
+    border border-white/40
+    px-8 py-3
+    bg-white/10
+    backdrop-blur-2xl
+    text-white font-bold text-sm tracking-wider uppercase
+    shadow-[0_8px_32px_rgba(244,104,43,0.25),inset_0_1px_2px_rgba(255,255,255,0.45)]
+    hover:border-white/70
+    hover:bg-white/20
+    hover:shadow-[0_8px_35px_rgba(244,104,43,0.45),inset_0_1px_3px_rgba(255,255,255,0.6)]
+    hover:-translate-y-0.5
+    active:scale-95
+    transition-all duration-300"
+    style="background-image: linear-gradient(135deg, rgba(244, 103, 43, 0.697), rgba(181, 56, 3, 0.551)), url('/fondo.avif'); background-size: cover; background-position: center;"
+  >
+    <!-- Reflejo superior -->
+    <span class="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent"></span>
+
+    <!-- Brillo al pasar el cursor -->
+    <span class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent group-hover:translate-x-full transition-transform duration-700"></span>
+
+    <span class="relative z-10">{Text}</span>
+  </a>
 </div>

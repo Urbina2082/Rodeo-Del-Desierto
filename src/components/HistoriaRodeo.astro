@@ -1,0 +1,683 @@
+---
+const ediciones = [
+  {
+    numero: '12',
+    titulo: '12.º Rodeo del Desierto',
+    año: '2026',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Estadio David Yutani',
+    descripcion: 'Una nueva edición que continúa escribiendo la historia del Rodeo del Desierto.',
+    foto: '/his12.avif',
+    actual: true,
+  },
+  {
+    numero: '11',
+    titulo: '11.º Rodeo del Desierto',
+    año: '2025',
+    ciudad: 'Saltillo, Coahuila',
+    recinto: 'Lienzo Charro Profesor Enrique González',
+    descripcion:
+      'El Rodeo del Desierto llegó a Saltillo para seguir llevando la emoción del rodeo a nuevos escenarios.',
+    foto: '/his11.avif',
+    actual: false,
+  },
+  {
+    numero: '10',
+    titulo: '10.º Rodeo del Desierto',
+    año: '2025',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Estadio David Yutani',
+    descripcion:
+      'Una edición especial que celebró diez ediciones de historia, tradición y pasión por el rodeo.',
+    foto: '/his10.avif',
+    actual: false,
+  },
+  {
+    numero: '9',
+    titulo: '9.º Rodeo del Desierto',
+    año: '2025',
+    ciudad: 'Piedras Negras, Coahuila',
+    recinto: 'Plaza de Toros Monumental Arizpe',
+    descripcion:
+      'El Rodeo del Desierto regresó a Piedras Negras para continuar expandiendo su historia.',
+    foto: '/his9.avif',
+    actual: false,
+  },
+  {
+    numero: '8',
+    titulo: '8.º Rodeo del Desierto',
+    año: '2024',
+    ciudad: 'Saltillo, Coahuila',
+    recinto: 'Auditorio Saltillo',
+    descripcion:
+      'Una edición que llevó la experiencia del Rodeo del Desierto hasta la capital del estado.',
+    foto: '/his8.avif',
+    actual: false,
+  },
+  {
+    numero: '7',
+    titulo: '7.º Rodeo del Desierto',
+    año: '2024',
+    ciudad: 'Piedras Negras, Coahuila',
+    recinto: 'Estadio 123',
+    descripcion:
+      'Una edición histórica: por primera vez, el Rodeo del Desierto salió de Sabinas para llegar a Piedras Negras.',
+    foto: '/his7.avif',
+    actual: false,
+  },
+  {
+    numero: '6',
+    titulo: '6.º Rodeo del Desierto',
+    año: '2024',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Estadio David Yutani',
+    descripcion: 'El Rodeo del Desierto continuó consolidándose en Sabinas con una nueva edición.',
+    foto: '/his6.avif',
+    actual: false,
+  },
+  {
+    numero: '5',
+    titulo: '5.º Rodeo del Desierto',
+    año: '2023',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Estadio David Yutani',
+    descripcion: 'Una edición más que fortaleció la tradición del Rodeo del Desierto en Sabinas.',
+    foto: '/his5.avif',
+    actual: false,
+  },
+  {
+    numero: '4',
+    titulo: '4.º Rodeo del Desierto',
+    año: '2022',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Estadio David Yutani',
+    descripcion:
+      'Después de una pausa, el Rodeo del Desierto volvió a Sabinas para continuar su historia.',
+    foto: '/his4.avif',
+    actual: false,
+  },
+  {
+    numero: '3',
+    titulo: '3.er Rodeo del Desierto VIP',
+    año: '2020',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Arena Portátil Rancho Las Morerías',
+    descripcion:
+      'Durante la pandemia se realizó una edición VIP, siendo el primer evento del Rodeo del Desierto que contó con la participación de parrilleros.',
+    foto: '/his3.avif',
+    actual: false,
+  },
+  {
+    numero: '2',
+    titulo: '2.º Rodeo del Desierto',
+    año: '2018',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Estadio David Yutani',
+    descripcion:
+      'Una nueva edición que dio continuidad al proyecto del Rodeo del Desierto en Sabinas.',
+    foto: '/his2.avif',
+    actual: false,
+  },
+  {
+    numero: '1',
+    titulo: '1.er Rodeo del Desierto',
+    año: '2012',
+    ciudad: 'Sabinas, Coahuila',
+    recinto: 'Arena de Rodeo Cuauhtémoc',
+    descripcion:
+      'El comienzo de todo. La primera edición del Rodeo del Desierto, donde nació una historia que sigue creciendo.',
+    foto: '/his1.avif',
+    actual: false,
+  },
+];
+---
+
+<main class="history-page">
+  <section class="history-hero">
+    <div class="hero-content">
+      <span class="hero-kicker">RODEO DEL DESIERTO · NUESTRA HISTORIA</span>
+
+      <h1>
+        12 EDICIONES.
+        <span>UNA HISTORIA.</span>
+      </h1>
+
+      <p>
+        Doce ediciones de pasión, tradición y espectáculo. Un recorrido por los momentos que han
+        construido la historia del Rodeo del Desierto.
+      </p>
+
+      <div class="hero-number">
+        <strong>12</strong>
+        <span>EDICIONES DE HISTORIA</span>
+      </div>
+    </div>
+
+    <!-- <div class="hero-decoration">RD</div> -->
+  </section>
+
+  <section class="timeline-section">
+    <div class="timeline-heading">
+      <span class="section-kicker">EL CAMINO RECORRIDO</span>
+      <h2>
+        NUESTRA <span>TRAYECTORIA</span>
+      </h2>
+      <p>Cada edición, una historia que merece ser recordada.</p>
+    </div>
+
+    <div class="timeline">
+      {ediciones.map((edicion, index) => (
+        <article
+          class:list={[
+            'timeline-item',
+            index % 2 === 0 ? 'right' : 'left',
+            edicion.actual && 'featured',
+          ]}
+        >
+          <div class="timeline-marker">
+            <span>{edicion.numero}</span>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-image">
+              {edicion.foto ? (
+                <img src={edicion.foto} alt={edicion.titulo} loading="lazy" />
+              ) : (
+                <div class="image-placeholder">
+                  <span>RODEO DEL DESIERTO</span>
+                  <strong>{edicion.numero}</strong>
+                  <small>FOTOGRAFÍA POR AGREGAR</small>
+                </div>
+              )}
+
+              <span class="edition-tag">{edicion.numero}ª EDICIÓN</span>
+            </div>
+
+            <div class="timeline-info">
+              <span class="timeline-year">{edicion.año}</span>
+
+              <h3>{edicion.titulo}</h3>
+
+              <div class="timeline-location">
+                <span>⌖</span>
+                <div>
+                  <strong>{edicion.ciudad}</strong>
+                  <small>{edicion.recinto}</small>
+                </div>
+              </div>
+
+              <p>{edicion.descripcion}</p>
+
+              {edicion.actual && <span class="current-edition">EDICIÓN MÁS RECIENTE</span>}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="timeline-end">
+      <span>LA HISTORIA CONTINÚA</span>
+      <strong>RODEO DEL DESIERTO</strong>
+    </div>
+  </section>
+</main>
+
+<style>
+  .history-page {
+    --orange: rgb(250, 83, 33);
+    --cream: #fff4e8;
+    --muted: rgba(255, 244, 232, 0.58);
+    position: relative;
+    overflow: hidden;
+    color: var(--cream);
+  }
+
+  .history-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 540px;
+    padding: 100px 8%;
+    overflow: hidden;
+    background-image:
+      radial-gradient(ellipse at 80% 50%, rgba(250, 83, 33, 0.13), transparent 55%),
+      linear-gradient(
+        110deg,
+        rgba(23, 13, 9, 0.625),
+        rgba(36, 19, 12, 0.728) 65%,
+        rgba(22, 12, 8, 0.807)
+      ),
+      url('/web1.avif');
+
+    background-position: center, center, center;
+    background-size: cover, cover, cover;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(250, 83, 33, 0.2);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+  }
+
+  .hero-kicker,
+  .section-kicker {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+
+  .history-hero h1 {
+    margin: 25px 0;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(55px, 9vw, 115px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+  }
+
+  .history-hero h1 span {
+    display: block;
+    color: var(--orange);
+  }
+
+  .history-hero p {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .hero-number {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 35px;
+  }
+
+  .hero-number strong {
+    color: var(--orange);
+    font-family: 'Anton', sans-serif;
+    font-size: 55px;
+    line-height: 1;
+  }
+
+  .hero-number span {
+    max-width: 100px;
+    color: var(--cream);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  .hero-decoration {
+    position: absolute;
+    right: 5%;
+    color: rgba(250, 83, 33, 0.055);
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(200px, 35vw, 500px);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .timeline-section {
+    position: relative;
+    padding: 100px 20px 90px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(250, 83, 33, 0.07), transparent 45%);
+  }
+
+  .timeline-heading {
+    margin: 0 auto 90px;
+    text-align: center;
+  }
+
+  .timeline-heading h2 {
+    margin: 18px 0;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+  }
+
+  .timeline-heading h2 span {
+    color: var(--orange);
+  }
+
+  .timeline-heading p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .timeline {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--orange) 5%,
+      rgba(250, 83, 33, 0.4) 95%,
+      transparent
+    );
+  }
+
+  .timeline-item {
+    position: relative;
+    display: flex;
+    width: 50%;
+    margin-bottom: 85px;
+  }
+
+  .timeline-item.right {
+    margin-left: 50%;
+    padding-left: 55px;
+  }
+
+  .timeline-item.left {
+    justify-content: flex-end;
+    padding-right: 55px;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    top: 35px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    color: var(--cream);
+    background: #1b100b;
+    box-shadow: 0 0 25px rgba(250, 83, 33, 0.2);
+    font-family: 'Anton', sans-serif;
+    font-size: 18px;
+  }
+
+  .right .timeline-marker {
+    left: -24px;
+  }
+
+  .left .timeline-marker {
+    right: -24px;
+  }
+
+  .timeline-card {
+    width: 100%;
+    max-width: 470px;
+    overflow: hidden;
+    border: 1px solid rgba(250, 83, 33, 0.2);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #29170e, #160d09);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .timeline-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(250, 83, 33, 0.7);
+  }
+
+  .timeline-image {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+    background: #30190f;
+  }
+
+  .timeline-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .timeline-card:hover .timeline-image img {
+    transform: scale(1.05);
+  }
+
+  .image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle, rgba(250, 83, 33, 0.15), transparent 60%),
+      repeating-linear-gradient(135deg, #27150d, #27150d 10px, #211109 10px, #211109 20px);
+  }
+
+  .image-placeholder span,
+  .image-placeholder small {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 3px;
+  }
+
+  .image-placeholder strong {
+    color: var(--orange);
+    font-family: 'Anton', sans-serif;
+    font-size: 95px;
+    line-height: 1;
+  }
+
+  .edition-tag {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    padding: 9px 13px;
+    border-radius: 4px;
+    color: white;
+    background: var(--orange);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+
+  .timeline-info {
+    padding: 27px;
+  }
+
+  .timeline-year {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+  }
+
+  .timeline-info h3 {
+    margin: 10px 0 20px;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(25px, 3vw, 35px);
+    text-transform: uppercase;
+  }
+
+  .timeline-location {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 244, 232, 0.1);
+    border-bottom: 1px solid rgba(255, 244, 232, 0.1);
+  }
+
+  .timeline-location > span {
+    color: var(--orange);
+    font-size: 25px;
+  }
+
+  .timeline-location strong,
+  .timeline-location small {
+    display: block;
+  }
+
+  .timeline-location strong {
+    font-size: 13px;
+  }
+
+  .timeline-location small {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .timeline-info > p {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .current-edition {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 12px;
+    border: 1px solid rgba(250, 83, 33, 0.4);
+    border-radius: 4px;
+    color: var(--orange);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+
+  .featured .timeline-card {
+    border-color: rgba(250, 83, 33, 0.65);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  }
+
+  .timeline-end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  .timeline-end span {
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+
+  .timeline-end strong {
+    font-family: 'Anton', sans-serif;
+    font-size: 30px;
+  }
+
+  @media (max-width: 700px) {
+    .history-hero {
+      min-height: 430px;
+      padding: 75px 24px;
+    }
+
+    .history-hero h1 {
+      font-size: clamp(48px, 12vw, 75px);
+    }
+
+    .history-hero p {
+      font-size: 14px;
+    }
+
+    .hero-decoration {
+      right: -15%;
+      bottom: 0;
+      font-size: 250px;
+    }
+
+    .timeline-section {
+      padding: 70px 18px;
+    }
+
+    .timeline-heading {
+      margin-bottom: 60px;
+    }
+
+    .timeline {
+      padding-left: 35px;
+    }
+
+    .timeline::before {
+      left: 9px;
+      transform: none;
+    }
+
+    .timeline-item,
+    .timeline-item.left,
+    .timeline-item.right {
+      width: 100%;
+      margin: 0 0 40px;
+      padding: 0;
+    }
+
+    .timeline-marker,
+    .right .timeline-marker,
+    .left .timeline-marker {
+      top: 25px;
+      left: -44px;
+      right: auto;
+      width: 38px;
+      height: 38px;
+      font-size: 15px;
+    }
+
+    .timeline-image {
+      height: 210px;
+    }
+
+    .timeline-info {
+      padding: 21px;
+    }
+
+    .timeline-info h3 {
+      font-size: 29px;
+    }
+
+    .timeline-end strong {
+      font-size: 25px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .timeline-section {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+
+    .timeline {
+      padding-left: 30px;
+    }
+
+    .timeline-marker,
+    .right .timeline-marker,
+    .left .timeline-marker {
+      left: -38px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .timeline-image {
+      height: 175px;
+    }
+
+    .timeline-info {
+      padding: 17px;
+    }
+  }
+</style>

@@ -1,22 +1,32 @@
 ---
-const { sub,title,description } = Astro.props;
+const { sub, title, highlight, description } = Astro.props;
 ---
 
-<div class="my-12   text-white/80 max-w-lg">
-    <p class="text-ambar tracking-widest text-sm flex items-center gap-3
-  before:content-['']
-  before:w-[40px]
-  before:h-[4px]
-  before:shrink-0
-  before:rounded-[2px]
-  before:bg-[image:var(--bg-image-hero)]
-  before:bg-no-repeat
-  before:bg-center
-  before:bg-[length:140px_auto]
-  before:shadow-[0_0_12px_#f15a2473]"> {sub}</p>
-    <h3 class="anton text-3xl sm:text-5xl my-3">{title}</h3>
-    <p class=" text-white/50 my-3">
-       {description}
-    </p>
-</div>
+<div class="w-full text-center text-white/80 my-12 sm:my-16 px-0 sm:px-6">
 
+  <p class="text-[rgb(250,83,33)] tracking-[0.22em] sm:tracking-[0.35em] font-black text-[11px] sm:text-sm md:text-base mb-5 sm:mb-7">
+    {sub}
+  </p>
+
+  <h3 class="anton uppercase font-black leading-[0.95] 
+    text-[clamp(2.2rem,9vw,3.5rem)]
+    sm:text-4xl
+    lg:text-6xl
+    max-w-7xl mx-auto
+    break-words">
+
+    <span class="text-[#fff4e8]">{title}</span>{" "}
+    <span class="text-[rgb(250,83,33)]">{highlight}</span>
+
+  </h3>
+
+  <p class="text-white/65 
+    text-sm sm:text-lg md:text-xl
+    leading-relaxed
+    max-w-2xl mx-auto
+    mt-5 sm:mt-7
+    px-2">
+    {description}
+  </p>
+
+</div>

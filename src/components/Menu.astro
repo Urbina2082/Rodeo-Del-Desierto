@@ -1,30 +1,18 @@
 ---
-import Button_Orange from "./Button_Orange.astro";
+import Button_Orange from './Button_Orange.astro';
 ---
 
 <div class="mt-2 mx-4 sm:mx-12 text-white/60 gap-8 sm:relative fixed right-0 left-0 z-10 flex items-center justify-between sm:justify-around backdrop-blur-sm bg-[#00000010] border border-white/20 rounded-full py-3 px-5">
-
   <!-- LOGO -->
   <div>
-    <img
-      src="/Logo_Rodeo_Del_Desierto.avif"
-      alt="Logo"
-      class="w-49"
-    />
+    <img src="/Logo_Rodeo_Del_Desierto.avif" alt="Logo" class="w-49" />
   </div>
 
   <!-- CHECKBOX -->
-  <input
-    type="checkbox"
-    id="menu"
-    class="peer hidden"
-  />
+  <input type="checkbox" id="menu" class="peer hidden" />
 
   <!-- BOTON HAMBURGUESA -->
-  <label
-    for="menu"
-    class="sm:hidden cursor-pointer flex flex-col gap-[6px] z-20"
-  >
+  <label for="menu" class="sm:hidden cursor-pointer flex flex-col gap-[6px] z-20">
     <span class="w-7 h-[2px] bg-white rounded-full transition-all duration-300 origin-center"></span>
     <span class="w-7 h-[2px] bg-white rounded-full transition-all duration-300"></span>
     <span class="w-7 h-[2px] bg-white rounded-full transition-all duration-300 origin-center"></span>
@@ -33,11 +21,24 @@ import Button_Orange from "./Button_Orange.astro";
   <!-- NAVEGACION -->
   <nav class="hidden sm:block">
     <ul class="flex justify-center gap-12 text-sm montserrat">
-      <li><a href="#">INICIO</a></li>
-      <li><a href="#mas">EXPERIENCIA</a></li>
-  
-      <li><a href="#galeria">GALERIA</a></li>
-      <li><a href="#redes">CONTACTO</a></li>
+      <li>
+        <a href="/">INICIO</a>
+      </li>
+      <li>
+        <a href="#mas">EXPERIENCIA</a>
+      </li>
+      <li>
+        <a href="/Historia">VER HISTORIA</a>
+      </li>
+      <li>
+        <a href="#kids">KIDS</a>
+      </li>
+      <li>
+        <a href="#galeria">GALERIA</a>
+      </li>
+      <li>
+        <a href="#redes">CONTACTO</a>
+      </li>
     </ul>
   </nav>
 
@@ -48,16 +49,27 @@ import Button_Orange from "./Button_Orange.astro";
 
   <!-- MENU MOVIL -->
   <nav class="absolute top-full left-0 right-0 mt-3 p-6 rounded-3xl border border-white/20 backdrop-blur-xl bg-black/80 flex-col gap-6 hidden peer-checked:flex sm:hidden">
-
-    <a href="#" class="text-sm hover:text-white transition">INICIO</a>
-    <a href="#mas" class="text-sm hover:text-white transition">EXPERIENCIA</a>
-     <a href="#galeria" class="text-sm hover:text-white transition">GALERIA</a>
-    <a href="#redes" class="text-sm hover:text-white transition">CONTACTO</a>
+    <a href="/" class="text-sm hover:text-white transition">
+      INICIO
+    </a>
+    <a href="#mas" class="text-sm hover:text-white transition">
+      EXPERIENCIA
+    </a>
+    <a href="/Historia" class="text-sm hover:text-white transition">
+      VER HISTORIA
+    </a>
+    <a href="#kids" class="text-sm hover:text-white transition">
+      KIDS </a>
+   
+    <a href="#galeria" class="text-sm hover:text-white transition">
+      GALERIA
+    </a>
+    <a href="#redes" class="text-sm hover:text-white transition">
+      CONTACTO
+    </a>
 
     <div>
-      <Button_Orange Text="BOLETOS" enlace="#Entradas"/>
+      <Button_Orange Text="BOLETOS" enlace="#Entradas" />
     </div>
-
   </nav>
-
 </div>
