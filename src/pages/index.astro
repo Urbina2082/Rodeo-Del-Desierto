@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
 import Hero from '../Sections/Hero.astro';
 import Info from '../Sections/Info.astro';
 import Proximamente from '../Sections/Proximamente.astro';
@@ -10,24 +11,29 @@ import Redes from '../Sections/Redes.astro';
 import Patrocinadores from '../Sections/Patrocinadores.astro';
 import Vaqueros from '../Sections/Vaqueros.astro';
 import Fotter from '../Sections/Fotter.astro';
-import Boletos from '../Sections/Boletos.astro'
-
-
+import Boletos from '../Sections/Boletos.astro';
 ---
 
+<Layout>
+    <Hero />
+    <Info />
+    <!-- <Proximamente /> -->
 
-<Layout >
-	<Hero /> 
-	<Info />
-	<!-- <Proximamente /> -->
-
-    <Espectaculo/>
-	<Vaqueros/>
-	
-	<Boletos/>
-	<Demas/>
-	<Galery/>
-	<Patrocinadores/>
-	<Redes/>
-	<Fotter/>
+    <Espectaculo />
+    <Vaqueros />
+    <Boletos />
+    <Demas />
+    <Galery />
+    <Patrocinadores />
+    <Redes />
+    <Fotter />
 </Layout>
+
+<style is:global>
+    /* Aplaza el trabajo de renderizado fuera de pantalla */
+    main > section,
+    body > section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 700px;
+    }
+</style>
