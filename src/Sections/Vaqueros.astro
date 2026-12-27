@@ -1,741 +1,1194 @@
 ---
-const jinetes = [
-  // =================================
-  // RONDA LARGA: 27 JINETES
-  // =================================
+const base =
+  'https://shlkezgxgkyfvoutoyax.supabase.co/storage/v1/object/public/Rodeo%20Del%20Desierto';
 
+const jinetes = [
   {
     numero: 1,
-    nombre: "Juan Pérez",
-    ciudad: "Sabinas, Coahuila",
-    dorsal: "15",
-    toro: "Nombre del toro",
-    foto: "https://imgs.search.brave.com/-by5_V-PDpfhNWVaCfhYRGQ1bp6dmxqxbuNxqYrSnRE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNzIv/NDg5LzgxOS9zbWFs/bC9jbG9zZXVwLXBv/cnRyYWl0LWEtc21p/bGluZy1tYW4td2l0/aC1kYXJrLWN1cmx5/LWhhaXItYW5kLWJl/YXJkLWlzb2xhdGVk/LW9uLXRyYW5zcGFy/ZW50LWJhY2tncm91/bmQtZnJlZS1wbmcu/cG5n",
-    modalidad: "RONDA LARGA",
+    nombre: 'CARLOS CERECERO',
+    patrocinador: 'PRO SAZÓN',
+    ciudad: 'SAN ANTONIO DE LAS AL.',
+    toro: 'MR. JERRY',
+    cajon: 'I',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'CARLOS-CERECERO.png',
+    fotoToro: 'MR.-JERRY.png',
   },
   {
     numero: 2,
-    nombre: "María García",
-    ciudad: "Monclova, Coahuila",
-    dorsal: "08",
-    toro: "Nombre del toro",
-    foto: "https://imgs.search.brave.com/-by5_V-PDpfhNWVaCfhYRGQ1bp6dmxqxbuNxqYrSnRE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNzIv/NDg5LzgxOS9zbWFs/bC9jbG9zZXVwLXBv/cnRyYWl0LWEtc21p/bGluZy1tYW4td2l0/aC1kYXJrLWN1cmx5/LWhhaXItYW5kLWJl/YXJkLWlzb2xhdGVk/LW9uLXRyYW5zcGFy/ZW50LWJhY2tncm91/bmQtZnJlZS1wbmcu/cG5n",
-    modalidad: "RONDA LARGA",
+    nombre: 'LUIS MACÍAS',
+    patrocinador: '',
+    ciudad: 'TORREÓN, COAHUILA',
+    toro: 'TALIBÁN',
+    cajon: 'I',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'LUIS-MACIAS.png',
+    fotoToro: 'TALIBAN.png',
   },
   {
     numero: 3,
-    nombre: "Carlos López",
-    ciudad: "Piedras Negras, Coahuila",
-    dorsal: "21",
-    toro: "Nombre del toro",
-    foto: "https://imgs.search.brave.com/-by5_V-PDpfhNWVaCfhYRGQ1bp6dmxqxbuNxqYrSnRE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNzIv/NDg5LzgxOS9zbWFs/bC9jbG9zZXVwLXBv/cnRyYWl0LWEtc21p/bGluZy1tYW4td2l0/aC1kYXJrLWN1cmx5/LWhhaXItYW5kLWJl/YXJkLWlzb2xhdGVk/LW9uLXRyYW5zcGFy/ZW50LWJhY2tncm91/bmQtZnJlZS1wbmcu/cG5n",
-    modalidad: "RONDA LARGA",
+    nombre: 'BARAYAN PEÑA',
+    patrocinador: '',
+    ciudad: 'MONCLOVA, COAHUILA',
+    toro: 'ALCATRAZ',
+    cajon: 'D',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'BRAYAN-PENA.png',
+    fotoToro: 'ALCATRAZ.png',
   },
   {
     numero: 4,
-    nombre: "Nombre del jinete 4",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-04.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'BRAYAN MEDINA',
+    patrocinador: '',
+    ciudad: 'CASTAÑOS, COAHUILA',
+    toro: 'ÁNGEL NEGRO',
+    cajon: 'D',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'BRAYAN-MEDINA.png',
+    fotoToro: 'ANGEL-NEGRO.png',
   },
   {
     numero: 5,
-    nombre: "Nombre del jinete 5",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-05.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ALEXIS AGUIRRE',
+    patrocinador: 'C. MOTORS',
+    ciudad: 'SALTILLO, COAHUILA',
+    toro: 'GOLIAT',
+    cajon: 'I',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'ALEXIS-AGUIRRE.png',
+    fotoToro: null,
   },
   {
     numero: 6,
-    nombre: "Nombre del jinete 6",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-06.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ALEXIS MALDONADO',
+    patrocinador: '',
+    ciudad: 'FRONTERA, COAHUILA',
+    toro: 'JUAN MARTHA',
+    cajon: 'I',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'ALEXIS-MALDONADO.png',
+    fotoToro: 'JUAN-MARTHA.png',
   },
   {
     numero: 7,
-    nombre: "Nombre del jinete 7",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-07.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'IRVING ORTIZ',
+    patrocinador: '',
+    ciudad: 'MONTERREY, NUEVO LEÓN',
+    toro: 'DUENDE',
+    cajon: 'D',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'IRVING-ORTIZ.png',
+    fotoToro: null,
   },
   {
     numero: 8,
-    nombre: "Nombre del jinete 8",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-08.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ALAN CÁRDENAS',
+    patrocinador: '',
+    ciudad: 'MONTERREY, NUEVO LEÓN',
+    toro: 'GALAXY',
+    cajon: 'D',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'ALAN-CARDENAS.png',
+    fotoToro: null,
   },
   {
     numero: 9,
-    nombre: "Nombre del jinete 9",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-09.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'VÍCTOR MADALHANO',
+    patrocinador: '',
+    ciudad: 'BRASIL',
+    toro: 'TERRENAL',
+    cajon: 'I',
+    ganaderia: 'LA HERRADURA',
+    foto: 'VICTOR-MADALHANO.png',
+    fotoToro: 'TERRENAL.png',
   },
   {
     numero: 10,
-    nombre: "Nombre del jinete 10",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-10.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ERIK SANTOS',
+    patrocinador: '',
+    ciudad: 'LAREDO, TEXAS',
+    toro: 'CACHAS DE ORO',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ERIK-SANTOS.png',
+    fotoToro: null,
   },
   {
     numero: 11,
-    nombre: "Nombre del jinete 11",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-11.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ALFONSO OROZCO',
+    patrocinador: '',
+    ciudad: 'SALAMANCA, GUANAJUATO',
+    toro: 'COQUETO',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ALFONSO-OROZCO.png',
+    fotoToro: null,
   },
   {
     numero: 12,
-    nombre: "Nombre del jinete 12",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-12.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'FRANCISCO GARCÍA',
+    patrocinador: 'RIDE MAN HATS',
+    ciudad: 'PROVIDENCIA, COAHUILA',
+    toro: 'ALACRÁN',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'FCO.-GARCIA.png',
+    fotoToro: null,
   },
   {
     numero: 13,
-    nombre: "Nombre del jinete 13",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-13.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ADÁN RAMÍREZ',
+    patrocinador: '',
+    ciudad: 'SILAO, GUANAJUATO',
+    toro: 'SALEM',
+    cajon: 'I',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ADAN-RAMIREZ.png',
+    fotoToro: 'SALEM.png',
   },
   {
     numero: 14,
-    nombre: "Nombre del jinete 14",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-14.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ALBERTO ESPINOZA',
+    patrocinador: 'RODEO WEST',
+    ciudad: 'SALTILLO, COAHUILA',
+    toro: 'MIMO',
+    cajon: 'I',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ALBERTO-ESPINOZA.png',
+    fotoToro: 'MIMO.png',
   },
   {
     numero: 15,
-    nombre: "Nombre del jinete 15",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-15.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ALFREDO RUVALCABA',
+    patrocinador: '',
+    ciudad: 'AZULITOS, JALISCO',
+    toro: 'MENONA',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ALFREDO-RUVALCABA.png',
+    fotoToro: 'MENONA.png',
   },
   {
     numero: 16,
-    nombre: "Nombre del jinete 16",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-16.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ROBERTO SAUCEDO',
+    patrocinador: 'VALENCIANA',
+    ciudad: 'SALTILLO, COAHUILA',
+    toro: 'THOR',
+    cajon: 'I',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ROBERTO-SAUCEDO.png',
+    fotoToro: 'THOR.png',
   },
   {
     numero: 17,
-    nombre: "Nombre del jinete 17",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-17.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'JOSHUA RAMÍREZ',
+    patrocinador: '',
+    ciudad: 'SILAO, GUANAJUATO',
+    toro: 'BENDITA SUERTE',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'JOSHUA-RAMIREZ.png',
+    fotoToro: null,
   },
   {
     numero: 18,
-    nombre: "Nombre del jinete 18",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-18.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'LUIS PORTO',
+    patrocinador: '',
+    ciudad: 'SAN JUAN DE LA VAQUERÍA, COAH.',
+    toro: 'TAZ',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'LUIS-PORTO.png',
+    fotoToro: 'TAZ.png',
   },
   {
     numero: 19,
-    nombre: "Nombre del jinete 19",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-19.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ABDUL BATISTA',
+    patrocinador: '',
+    ciudad: 'PANAMÁ',
+    toro: 'TEQUILA',
+    cajon: 'I',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ABDUL-BATISTA.png',
+    fotoToro: 'TEQUILA.png',
   },
   {
     numero: 20,
-    nombre: "Nombre del jinete 20",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-20.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'DIEGO CARRANZA',
+    patrocinador: 'MAZDA',
+    ciudad: 'SALTILLO, COAHUILA',
+    toro: 'BELLACO',
+    cajon: 'I',
+    ganaderia: 'LA HERRADURA',
+    foto: 'DIEGO-CARRANZA.png',
+    fotoToro: null,
   },
   {
     numero: 21,
-    nombre: "Nombre del jinete 21",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-21.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'EDGAR SALAZAR',
+    patrocinador: '',
+    ciudad: 'MONTERREY, NUEVO LEÓN',
+    toro: 'GATO PARDO',
+    cajon: 'I',
+    ganaderia: 'LA HERRADURA',
+    foto: 'EDGAR-SALAZAR.png',
+    fotoToro: null,
   },
   {
     numero: 22,
-    nombre: "Nombre del jinete 22",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-22.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'ÁNGEL PUENTE',
+    patrocinador: 'GONZZE',
+    ciudad: 'SALTILLO, COAHUILA',
+    toro: 'PAISANO',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'ANGEL-PUENTE.png',
+    fotoToro: 'PAISANO.png',
   },
   {
     numero: 23,
-    nombre: "Nombre del jinete 23",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-23.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'SAÚL ZAMBRANO',
+    patrocinador: '',
+    ciudad: 'LA VAQUERÍA, JALISCO',
+    toro: 'TERIAN',
+    cajon: 'D',
+    ganaderia: 'LA HERRADURA',
+    foto: 'SAUL-ZAMBRANO.png',
+    fotoToro: 'TERIAN.png',
   },
   {
     numero: 24,
-    nombre: "Nombre del jinete 24",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-24.jpg",
-    modalidad: "RONDA LARGA",
+    nombre: 'MARCELO VELOZ',
+    patrocinador: '',
+    ciudad: 'LA CANTERA, JALISCO',
+    toro: 'CACHAS DE ORO',
+    cajon: 'I',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'MARCELO-VELOZ.png',
+    fotoToro: null,
   },
   {
     numero: 25,
-    nombre: "Nombre del jinete 25",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-25.jpg",
-    modalidad: "RONDA LARGA",
-  },
-  {
-    numero: 26,
-    nombre: "Nombre del jinete 26",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-26.jpg",
-    modalidad: "RONDA LARGA",
-  },
-  {
-    numero: 27,
-    nombre: "Nombre del jinete 27",
-    ciudad: "Por confirmar",
-    dorsal: "Por confirmar",
-    toro: "Por confirmar",
-    foto: "/images/jinetes/jinete-27.jpg",
-    modalidad: "RONDA LARGA",
-  },
-
-  // =================================
-  // RONDA CORTA: 3 JINETES
-  // =================================
-
-  {
-    numero: 28,
-    nombre: "Nombre del jinete 28",
-    ciudad: "Saltillo, Coahuila",
-    dorsal: "12",
-    toro: "Nombre del toro",
-    foto: "/images/jinetes/jinete-28.jpg",
-    modalidad: "RONDA CORTA",
-  },
-  {
-    numero: 29,
-    nombre: "Nombre del jinete 29",
-    ciudad: "Sabinas, Coahuila",
-    dorsal: "05",
-    toro: "Nombre del toro",
-    foto: "/images/jinetes/jinete-29.jpg",
-    modalidad: "RONDA CORTA",
-  },
-  {
-    numero: 30,
-    nombre: "Nombre del jinete 30",
-    ciudad: "Monclova, Coahuila",
-    dorsal: "19",
-    toro: "Nombre del toro",
-    foto: "/images/jinetes/jinete-30.jpg",
-    modalidad: "RONDA CORTA",
+    nombre: 'ANTONIO CEDILLO',
+    patrocinador: '',
+    ciudad: 'MONCLOVA, COAHUILA',
+    toro: 'MR. JERRY',
+    cajon: 'I',
+    ganaderia: 'SANTA MÓNICA BUCKING BULL',
+    foto: 'ANTONIO-CEDILLO.png',
+    fotoToro: 'MR.-JERRY.png',
   },
 ];
 
 const resultados = [];
 ---
 
-
-
-<section class="riders-section">
-
+<section class="riders-section" id="Vaqueros">
   <header class="riders-heading">
-    <span class="eyebrow">PROXIMAMENTE</span>
-    <h2>CARTELERA DE <span>JINETES</span></h2>
-    <p>RODEO DEL DESIERTO · 2026</p>
+    <span class="eyebrow">RODEO DEL DESIERTO · SALTILLO, COAHUILA · 2026</span>
+    <h2>
+      LISTA OFICIAL DE <span>JINETES</span>
+    </h2>
+    <p>25 protagonistas. Una sola arena. Una gran competencia.</p>
   </header>
 
-   <!-- <header class="riders-heading">
-    <span class="eyebrow">RODEO DEL DESIERTO · 2026</span>
-    <h2>CARTELERA DE <span>JINETES</span></h2>
-    <p>30 protagonistas. Una sola arena. Una gran competencia.</p>
-  </header> -->
-  
-<!-- 
-  <div class="round-heading">
-    <div>
-      <span>01 / COMPETENCIA</span>
-      <h3>RONDA LARGA</h3>
-    </div>
-    <strong>27 <small>JINETES</small></strong>
+  <div class="riders-toolbar">
+    <span>JINETES OFICIALES</span>
+    <strong>
+      25 <small>COMPETIDORES</small>
+    </strong>
   </div>
 
-  <div class="riders-grid" id="riders-long">
-    {jinetes.slice(0, 27).map((jinete, index) => (
-      <article class="rider-card" data-index={index}>
+  <div class="riders-grid">
+    {jinetes.map((jinete) => (
+      <button
+        class="rider-card"
+        type="button"
+        data-rider={jinete.numero}
+        aria-label={`Ver el toro asignado a ${jinete.nombre}`}
+      >
         <div class="rider-photo">
-          <img
-            src={jinete.foto}
-            alt={`Fotografía de ${jinete.nombre}`}
-            loading="lazy"
-          />
-          <span class="rider-number">#{String(jinete.numero).padStart(2, "0")}</span>
+          {jinete.foto ? (
+            <img
+              src={`${base}/${jinete.foto}`}
+              alt={`Fotografía de ${jinete.nombre}`}
+              loading="lazy"
+            />
+          ) : (
+            <div class="photo-fallback">
+              <span>RODEO</span>
+              <b>
+                {jinete.nombre
+                  .split(' ')
+                  .map((p) => p[0])
+                  .slice(0, 2)
+                  .join('')}
+              </b>
+            </div>
+          )}
+          <span class="rider-number">#{String(jinete.numero).padStart(2, '0')}</span>
+          <span class="card-action flex items-center">
+            VER TORO{' '}
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right preview-icon"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </span>
+          </span>
         </div>
-
         <div class="rider-content">
-          <span class="rider-modality">{jinete.modalidad}</span>
-          <h4>{jinete.nombre}</h4>
-
-          <div class="rider-info">
-            <p>
-              <span>ORIGEN</span>
-              {jinete.ciudad}
-            </p>
-            <p>
-              <span>DORSAL</span>
-              {jinete.dorsal}
-            </p>
-            <p class="bull-name">
-              <span>TORO ASIGNADO</span>
-              {jinete.toro}
-            </p>
+          <span class="rider-label">JINETE OFICIAL</span>
+          <h3>{jinete.nombre}</h3>
+          <p class="rider-city">{jinete.ciudad}</p>
+          {jinete.patrocinador && <p class="rider-sponsor">{jinete.patrocinador}</p>}
+          <div class="rider-card-footer">
+            <span>TORO ASIGNADO</span>
+            <strong>{jinete.toro}</strong>
           </div>
         </div>
-      </article>
+      </button>
     ))}
   </div>
 
-  <div class="show-more-container" id="long-more-container">
-    <button class="show-more" id="show-long">
-      MOSTRAR MÁS JINETES <span>↓</span>
-    </button>
-  </div>
-
-  <div class="round-heading short-heading">
-    <div>
-      <span>02 / COMPETENCIA</span>
-      <h3>RONDA CORTA</h3>
+  <div class="bull-modal" id="bull-modal" aria-hidden="true">
+    <button class="modal-backdrop" type="button" data-close-modal aria-label="Cerrar"></button>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-rider-name">
+      <button class="modal-close" type="button" data-close-modal aria-label="Cerrar ventana">
+        ×
+      </button>
+      <div class="modal-image" id="modal-bull-image">
+        <div class="bull-image-fallback">RODEO DEL DESIERTO</div>
+      </div>
+      <div class="modal-details">
+        <span class="eyebrow">ASIGNACIÓN OFICIAL · 2026</span>
+        <span class="modal-number" id="modal-number">
+          JINETE #01
+        </span>
+        <h3 id="modal-rider-name">NOMBRE DEL JINETE</h3>
+        <p class="modal-city" id="modal-city"></p>
+        <div class="modal-divider"></div>
+        <span class="bull-kicker">SU TORO ASIGNADO</span>
+        <h4 id="modal-bull-name">NOMBRE DEL TORO</h4>
+        <div class="modal-meta">
+          <p>
+            <span>GANADERÍA</span>
+            <strong id="modal-ranch"></strong>
+          </p>
+          <p>
+            <span>CAJÓN</span>
+            <strong id="modal-gate"></strong>
+          </p>
+        </div>
+        <p class="modal-hint">Toca fuera de esta ventana o la × para cerrar.</p>
+      </div>
     </div>
-    <strong>03 <small>JINETES</small></strong>
   </div>
-
-  <div class="riders-grid" id="riders-short">
-    {jinetes.slice(27).map((jinete, index) => (
-      <article class="rider-card" data-index={index}>
-        <div class="rider-photo">
-          <img
-            src={jinete.foto}
-            alt={`Fotografía de ${jinete.nombre}`}
-            loading="lazy"
-          />
-          <span class="rider-number">#{String(jinete.numero).padStart(2, "0")}</span>
-        </div>
-
-        <div class="rider-content">
-          <span class="rider-modality">{jinete.modalidad}</span>
-          <h4>{jinete.nombre}</h4>
-
-          <div class="rider-info">
-            <p><span>ORIGEN</span>{jinete.ciudad}</p>
-            <p><span>DORSAL</span>{jinete.dorsal}</p>
-            <p class="bull-name"><span>TORO ASIGNADO</span>{jinete.toro}</p>
-          </div>
-        </div>
-      </article>
-    ))}
-  </div>
-
-  -->
 </section>
 
 <script>
-  function setupShowMore(
-    gridId: string,
-    buttonId: string,
-    containerId: string,
-    batchSize: number
-  ) {
-    const grid = document.getElementById(gridId);
-    const button = document.getElementById(buttonId);
-    const container = document.getElementById(containerId);
+  const base =
+    'https://shlkezgxgkyfvoutoyax.supabase.co/storage/v1/object/public/Rodeo%20Del%20Desierto';
 
-    if (!grid || !button || !container) return;
+  const riders = [
+    {
+      numero: 1,
+      nombre: 'CARLOS CERECERO',
+      ciudad: 'SAN ANTONIO DE LAS AL.',
+      toro: 'MR. JERRY',
+      cajon: 'I',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'MR.-JERRY.png',
+    },
+    {
+      numero: 2,
+      nombre: 'LUIS MACÍAS',
+      ciudad: 'TORREÓN, COAHUILA',
+      toro: 'TALIBÁN',
+      cajon: 'I',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'TALIBAN.png',
+    },
+    {
+      numero: 3,
+      nombre: 'BARAYAN PEÑA',
+      ciudad: 'MONCLOVA, COAHUILA',
+      toro: 'ALCATRAZ',
+      cajon: 'D',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'ALCATRAZ.png',
+    },
+    {
+      numero: 4,
+      nombre: 'BRAYAN MEDINA',
+      ciudad: 'CASTAÑOS, COAHUILA',
+      toro: 'ÁNGEL NEGRO',
+      cajon: 'D',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'ANGEL-NEGRO.png',
+    },
+    {
+      numero: 5,
+      nombre: 'ALEXIS AGUIRRE',
+      ciudad: 'SALTILLO, COAHUILA',
+      toro: 'GOLIAT',
+      cajon: 'I',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'GOLIAT.png',
+    },
+    {
+      numero: 6,
+      nombre: 'ALEXIS MALDONADO',
+      ciudad: 'FRONTERA, COAHUILA',
+      toro: 'JUAN MARTHA',
+      cajon: 'I',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'JUAN-MARTHA.png',
+    },
+    {
+      numero: 7,
+      nombre: 'IRVING ORTIZ',
+      ciudad: 'MONTERREY, NUEVO LEÓN',
+      toro: 'DUENDE',
+      cajon: 'D',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'DUENDE.png',
+    },
+    {
+      numero: 8,
+      nombre: 'ALAN CÁRDENAS',
+      ciudad: 'MONTERREY, NUEVO LEÓN',
+      toro: 'GALAXY',
+      cajon: 'D',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'GALAXY.png',
+    },
+    {
+      numero: 9,
+      nombre: 'VÍCTOR MADALHANO',
+      ciudad: 'BRASIL',
+      toro: 'TERRENAL',
+      cajon: 'I',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'TERRENAL.png',
+    },
+    {
+      numero: 10,
+      nombre: 'ERIK SANTOS',
+      ciudad: 'LAREDO, TEXAS',
+      toro: 'CACHAS DE ORO',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'CACHAS.png',
+    },
+    {
+      numero: 11,
+      nombre: 'ALFONSO OROZCO',
+      ciudad: 'SALAMANCA, GUANAJUATO',
+      toro: 'COQUETO',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'COQUETO.png',
+    },
+    {
+      numero: 12,
+      nombre: 'FRANCISCO GARCÍA',
+      ciudad: 'PROVIDENCIA, COAHUILA',
+      toro: 'ALACRÁN',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'ALACRAN.png',
+    },
+    {
+      numero: 13,
+      nombre: 'ADÁN RAMÍREZ',
+      ciudad: 'SILAO, GUANAJUATO',
+      toro: 'SALEM',
+      cajon: 'I',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'SALEM.png',
+    },
+    {
+      numero: 14,
+      nombre: 'ALBERTO ESPINOZA',
+      ciudad: 'SALTILLO, COAHUILA',
+      toro: 'MIMO',
+      cajon: 'I',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'MIMO.png',
+    },
+    {
+      numero: 15,
+      nombre: 'ALFREDO RUVALCABA',
+      ciudad: 'AZULITOS, JALISCO',
+      toro: 'MENONA',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'MENONA.png',
+    },
+    {
+      numero: 16,
+      nombre: 'ROBERTO SAUCEDO',
+      ciudad: 'SALTILLO, COAHUILA',
+      toro: 'THOR',
+      cajon: 'I',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'THOR.png',
+    },
+    {
+      numero: 17,
+      nombre: 'JOSHUA RAMÍREZ',
+      ciudad: 'SILAO, GUANAJUATO',
+      toro: 'BENDITA SUERTE',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'BENDITA-SUERTE.png',
+    },
+    {
+      numero: 18,
+      nombre: 'LUIS PORTO',
+      ciudad: 'SAN JUAN DE LA VAQUERÍA, COAH.',
+      toro: 'TAZ',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'TAZ.png',
+    },
+    {
+      numero: 19,
+      nombre: 'ABDUL BATISTA',
+      ciudad: 'PANAMÁ',
+      toro: 'TEQUILA',
+      cajon: 'I',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'TEQUILA.png',
+    },
+    {
+      numero: 20,
+      nombre: 'DIEGO CARRANZA',
+      ciudad: 'SALTILLO, COAHUILA',
+      toro: 'BELLACO',
+      cajon: 'I',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'BELLACO.png',
+    },
+    {
+      numero: 21,
+      nombre: 'EDGAR SALAZAR',
+      ciudad: 'MONTERREY, NUEVO LEÓN',
+      toro: 'GATO PARDO',
+      cajon: 'I',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'GATO-PARDO.png',
+    },
+    {
+      numero: 22,
+      nombre: 'ÁNGEL PUENTE',
+      ciudad: 'SALTILLO, COAHUILA',
+      toro: 'PAISANO',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'PAISANO.png',
+    },
+    {
+      numero: 23,
+      nombre: 'SAÚL ZAMBRANO',
+      ciudad: 'LA VAQUERÍA, JALISCO',
+      toro: 'TERIAN',
+      cajon: 'D',
+      ganaderia: 'LA HERRADURA',
+      fotoToro: 'TERIAN.png',
+    },
+    {
+      numero: 24,
+      nombre: 'MARCELO VELOZ',
+      ciudad: 'LA CANTERA, JALISCO',
+      toro: 'CACHAS DE ORO',
+      cajon: 'I',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'CACHAS.png',
+    },
+    {
+      numero: 25,
+      nombre: 'ANTONIO CEDILLO',
+      ciudad: 'MONCLOVA, COAHUILA',
+      toro: 'MR. JERRY',
+      cajon: 'I',
+      ganaderia: 'SANTA MÓNICA BUCKING BULL',
+      fotoToro: 'MR.-JERRY.png',
+    },
+  ];
 
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>(".rider-card"));
-    let visible = batchSize;
+  const modal = document.querySelector('#bull-modal');
+  const closeButtons = document.querySelectorAll('[data-close-modal]');
+  const modalImage = document.querySelector('#modal-bull-image');
+  let lastFocused = null;
 
-    function update() {
-      cards.forEach((card, index) => {
-        card.hidden = index >= visible;
-      });
-
-      container.hidden = visible >= cards.length;
-    }
-
-    update();
-
-    button.addEventListener("click", () => {
-      visible = Math.min(visible + batchSize, cards.length);
-      update();
-    });
+  function closeModal() {
+    modal?.classList.remove('is-open');
+    modal?.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    lastFocused?.focus();
   }
 
-  setupShowMore("riders-long", "show-long", "long-more-container", 6);
+  document.querySelectorAll('.rider-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const number = Number(card.getAttribute('data-rider'));
+      const rider = riders.find((item) => item.numero === number);
+      if (!rider || !modal) return;
+
+      lastFocused = card;
+      document.querySelector('#modal-number').textContent =
+        `JINETE #${String(rider.numero).padStart(2, '0')}`;
+      document.querySelector('#modal-rider-name').textContent = rider.nombre;
+      document.querySelector('#modal-city').textContent = rider.ciudad;
+      document.querySelector('#modal-bull-name').textContent = rider.toro;
+      document.querySelector('#modal-ranch').textContent = rider.ganaderia;
+      document.querySelector('#modal-gate').textContent =
+        rider.cajon === 'I' ? 'IZQUIERDO' : 'DERECHO';
+
+      modalImage.innerHTML = rider.fotoToro
+        ? `<img src="${base}/${rider.fotoToro}" alt="Toro ${rider.toro}" onerror="this.remove(); this.parentElement.innerHTML='<div class=&quot;bull-image-fallback&quot;>IMAGEN DEL TORO NO DISPONIBLE</div>'">`
+        : `<div class="bull-image-fallback"><span>TORO ASIGNADO</span><strong>${rider.toro}</strong><small>Fotografía próximamente</small></div>`;
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modal.querySelector('.modal-close')?.focus();
+    });
+  });
+
+  closeButtons.forEach((button) => button.addEventListener('click', closeModal));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal?.classList.contains('is-open')) closeModal();
+  });
 </script>
 
 <style>
   .riders-section {
-    --orange: rgb(250, 83, 33);
+    --orange: #f4682b;
     --cream: #fff4e8;
-
-    width: calc(100% - 36px);
-    max-width: 1150px;
+    width: min(1180px, calc(100% - 36px));
     margin: 90px auto;
     color: var(--cream);
   }
 
   .riders-heading {
     text-align: center;
-    margin-bottom: 65px;
+    margin-bottom: 54px;
   }
-
-  .eyebrow,
-  .round-heading > div > span {
+  .eyebrow {
     color: var(--orange);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 3px;
   }
-
-  .riders-heading h2,
-  .final-results h3 {
+  .riders-heading h2 {
     font-family: Anton, sans-serif;
     font-size: clamp(2.7rem, 7vw, 5rem);
     line-height: 1;
-    margin: 16px 0;
+    margin: 15px 0;
   }
-
-  .riders-heading h2 span,
-  .final-results h3 span {
+  .riders-heading h2 span {
     color: var(--orange);
   }
-
   .riders-heading p {
-    color: rgba(255,244,232,.55);
-    font-size: 14px;
+    color: rgba(255, 244, 232, 0.55);
+    font-size: 13px;
+    letter-spacing: 1px;
   }
 
-  .round-heading {
+  .riders-toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 22px;
-    margin-bottom: 30px;
-    border-bottom: 1px solid rgba(255,255,255,.16);
+    padding: 0 0 18px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 244, 232, 0.65);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
   }
-
-  .round-heading h3 {
-    font-family: Anton, sans-serif;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    margin: 8px 0 0;
-  }
-
-  .round-heading > strong {
+  .riders-toolbar strong {
     color: var(--orange);
     font-family: Anton, sans-serif;
-    font-size: 3.5rem;
-    line-height: 1;
+    font-size: 27px;
+    letter-spacing: 0;
   }
-
-  .round-heading small {
-    display: block;
-    font-family: sans-serif;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-align: right;
+  .riders-toolbar small {
+    display: inline-block;
+    font: 900 9px sans-serif;
+    letter-spacing: 1px;
   }
 
   .riders-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 28px;
-    row-gap: 45px;
+    gap: 38px 25px;
   }
-
-  .rider-card[hidden] {
-    display: none !important;
-  }
-
   .rider-card {
+    display: block;
+    width: 100%;
     min-width: 0;
-    animation: riderEnter .4s ease both;
+    backdrop-filter: blur(2px);
+    padding: 0.5rem;
+    border: 0;
+    color: inherit;
+    text-align: left;
+    background: transparent;
+    cursor: pointer;
+    border: #f4672b1f solid 1px;
+    border-radius: 25px;
   }
-
   .rider-photo {
-    height: 300px;
     position: relative;
+    width: 100%;
+    height: 340px;
     overflow: hidden;
-    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
   }
 
   .rider-photo img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    transition: transform .6s ease;
+    object-fit: contain;
+    object-position: center center;
+    transition: none;
   }
 
+  /* Sin zoom ni animaciones */
   .rider-card:hover .rider-photo img {
-    transform: scale(1.05);
+    transform: none;
+    filter: none;
   }
-
+  .photo-fallback {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.35);
+    background: radial-gradient(circle at 50% 40%, #4a3023, #111 65%);
+  }
+  .photo-fallback span {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+  .photo-fallback b {
+    color: var(--orange);
+    font:
+      clamp(4rem, 8vw, 6rem) Anton,
+      sans-serif;
+  }
   .rider-number {
     position: absolute;
-    bottom: 12px;
-    left: 12px;
+    top: 13px;
+    left: 13px;
+    padding: 7px 11px;
     background: var(--orange);
-    color: white;
-    padding: 7px 12px;
-    font-family: Anton, sans-serif;
-    font-size: 18px;
+    color: #fff;
+    font:
+      20px Anton,
+      sans-serif;
   }
-
+  .card-action {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 11px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+  .card-action span {
+    color: var(--orange);
+    margin-left: 8px;
+    font-size: 14px;
+  }
   .rider-content {
-    padding: 17px 0 0;
+    padding: 16px 1px 0;
   }
-
-  .rider-modality {
+  .rider-label {
     color: var(--orange);
     font-size: 9px;
     font-weight: 900;
     letter-spacing: 2px;
   }
-
-  .rider-content h4 {
-    font-family: Anton, sans-serif;
-    text-transform: uppercase;
-    font-size: 25px;
-    margin: 8px 0 18px;
+  .rider-content h3 {
+    margin: 7px 0 5px;
+    font:
+      clamp(20px, 2.2vw, 26px)/1.1 Anton,
+      sans-serif;
   }
-
-  .rider-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 10px;
-    border-top: 1px solid rgba(255,255,255,.14);
-    padding-top: 15px;
-  }
-
-  .rider-info p {
+  .rider-city {
     margin: 0;
-    color: var(--cream);
-    font-size: 15px;
-  }
-
-  .rider-info p span {
-    display: block;
-    color: rgba(255,244,232,.4);
+    color: rgba(255, 244, 232, 0.58);
     font-size: 12px;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
   }
-
-  .rider-info .bull-name {
-    grid-column: 1 / -1;
-  }
-
-  .show-more-container {
-    display: flex;
-    justify-content: center;
-    padding: 45px 0 70px;
-  }
-
-  .show-more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 16px 25px;
+  .rider-sponsor {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 5px 8px;
+    border: 1px solid rgba(244, 104, 43, 0.45);
     color: var(--cream);
-    background: transparent;
-    border: 1px solid rgba(250,83,33,.55);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .rider-card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .rider-card-footer span {
+    color: rgba(255, 244, 232, 0.4);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+  .rider-card-footer strong {
+    color: var(--orange);
+    font:
+      21px Anton,
+      sans-serif;
+  }
+
+  .bull-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+  .bull-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(9px);
+    cursor: pointer;
+  }
+  .modal-panel {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    width: min(850px, 100%);
+    max-height: min(650px, 90vh);
+    overflow: auto;
+    background: #111;
+    border: 1px solid rgba(244, 104, 43, 0.45);
+    box-shadow: 0 25px 90px #000;
+    transform: translateY(18px) scale(0.98);
+    transition: transform 0.3s ease;
+  }
+  .is-open .modal-panel {
+    transform: translateY(0) scale(1);
+  }
+  .modal-close {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 27px;
+    cursor: pointer;
+  }
+  .modal-image {
+    min-height: 420px;
+    background: linear-gradient(145deg, #292522, #080808);
+  }
+  .modal-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+  }
+  .bull-image-fallback {
+    min-height: 420px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 25px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    background: radial-gradient(circle at 50% 45%, #4b2d1e, #0a0a0a 70%);
+  }
+  .bull-image-fallback span {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+  .bull-image-fallback strong {
+    color: var(--orange);
+    font:
+      clamp(2.5rem, 6vw, 4rem) Anton,
+      sans-serif;
+  }
+  .bull-image-fallback small {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .modal-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 38px 35px;
+  }
+  .modal-number {
+    margin-top: 25px;
+    color: rgba(255, 255, 255, 0.45);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 2px;
-    cursor: pointer;
-    transition: .3s ease;
   }
-
-  .show-more span {
-    color: var(--orange);
-    font-size: 17px;
+  .modal-details h3 {
+    margin: 9px 0 6px;
+    font:
+      clamp(2rem, 4vw, 3rem)/1 Anton,
+      sans-serif;
   }
-
-  .show-more:hover {
-    background: var(--orange);
-    border-color: var(--orange);
+  .modal-city {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
   }
-
-  .show-more:hover span {
-    color: white;
+  .modal-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: rgba(255, 255, 255, 0.16);
   }
-
-  .short-heading {
-    margin-top: 20px;
-  }
-
-  .final-results {
-    margin-top: 90px;
-    padding-top: 45px;
-    border-top: 1px solid rgba(255,255,255,.16);
-    text-align: center;
-  }
-
-  .final-results h3 {
-    font-size: clamp(2.4rem, 6vw, 4rem);
-  }
-
-  .final-results details {
-    max-width: 750px;
-    margin: 30px auto 0;
-    text-align: left;
-  }
-
-  .final-results summary {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(250,83,33,.4);
-    font-size: 11px;
+  .bull-kicker {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 9px;
     font-weight: 900;
     letter-spacing: 2px;
-    cursor: pointer;
-    list-style: none;
   }
-
-  .final-results summary span {
+  .modal-details h4 {
+    margin: 8px 0 22px;
     color: var(--orange);
-    font-size: 20px;
+    font:
+      clamp(2rem, 4vw, 3.3rem)/1 Anton,
+      sans-serif;
   }
-
-  .result-row {
+  .modal-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .modal-meta p {
     display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 17px 0;
-    border-bottom: 1px solid rgba(255,255,255,.1);
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
   }
-
-  .result-row strong,
-  .result-row b {
-    color: var(--orange);
+  .modal-meta span {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 8px;
+    letter-spacing: 1.5px;
   }
-
-  .result-row span {
-    flex: 1;
+  .modal-meta strong {
+    color: var(--cream);
+    font-size: 11px;
   }
-
-  .pending {
-    color: rgba(255,244,232,.5);
-    text-align: center;
-    padding: 20px;
-    font-size: 13px;
+  .modal-hint {
+    margin: 28px 0 0;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 9px;
   }
-
-  @keyframes riderEnter {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+  body.modal-open {
+    overflow: hidden;
   }
-
-  @media(max-width: 800px) {
+  /* TABLETS */
+  @media (max-width: 850px) {
     .riders-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 35px 18px;
+      gap: 25px 16px;
     }
 
     .rider-photo {
-      height: 260px;
+      height: 320px;
+    }
+
+    .modal-panel {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-image,
+    .modal-image img,
+    .bull-image-fallback {
+      min-height: 360px;
+    }
+
+    .modal-details {
+      padding: 42px 25px 25px;
     }
   }
 
-  @media(max-width: 480px) {
+  /* CELULARES */
+  @media (max-width: 560px) {
     .riders-section {
-      width: calc(100% - 30px);
-      margin: 60px auto;
+      width: calc(100% - 24px);
+      margin: 45px auto;
     }
 
     .riders-heading {
-      margin-bottom: 45px;
+      margin-bottom: 30px;
     }
 
     .riders-grid {
-      gap: 30px 13px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 10px;
+    }
+
+    .rider-card {
+      padding: 8px;
+      border-radius: 16px;
     }
 
     .rider-photo {
-      height: 210px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      min-height: 0;
+      border-radius: 10px;
     }
 
-    .rider-content h4 {
-      font-size: 20px;
+    .rider-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
     }
 
-    .rider-info {
-      grid-template-columns: 1fr;
-      gap: 12px;
+    .rider-content {
+      padding: 12px 2px 0;
     }
 
-    .rider-info .bull-name {
-      grid-column: auto;
+    .rider-content h3 {
+      font-size: 17px;
+      line-height: 1.15;
     }
 
-    .round-heading > strong {
-      font-size: 2.7rem;
+    .rider-city {
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .rider-sponsor {
+      font-size: 8px;
+      line-height: 1.4;
+    }
+
+    .rider-card-footer strong {
+      font-size: 17px;
+    }
+
+    .rider-number {
+      top: 7px;
+      left: 7px;
+      padding: 5px 8px;
+      font-size: 16px;
+    }
+
+    .card-action {
+      right: 6px;
+      bottom: 6px;
+      font-size: 7px;
+      padding: 6px;
+    }
+
+    .bull-modal {
+      padding: 10px;
+    }
+
+    .modal-panel {
+      display: block;
+      width: min(430px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-image {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    .bull-image-fallback {
+      min-height: 0;
+      height: 100%;
+    }
+
+    .modal-details {
+      padding: 22px 20px;
+    }
+
+    .modal-number {
+      margin-top: 14px;
+    }
+
+    .modal-divider {
+      margin: 17px 0;
+    }
+
+    .modal-details h4 {
+      margin-bottom: 16px;
+    }
+
+    .modal-hint {
+      margin-top: 18px;
     }
   }
 </style>
-
-
 
 <!-- 
 ---
@@ -1181,7 +1634,7 @@ const resultados = [
       gap: 10px;
     }
   }
-</style> -->
+</style>
 
 
-
+ -->
