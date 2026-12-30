@@ -1,5 +1,6 @@
 ---
-const patrocinadores = [{
+const patrocinadores = [
+  {
     nombre: 'Patrocinador 1',
     logo: '/patrocinadores/pat1.avif',
   },
@@ -51,10 +52,10 @@ const patrocinadores = [{
     nombre: 'Patrocinador 13',
     logo: '/patrocinadores/pat13.avif',
   },
-  {
-    nombre: 'Patrocinador 14',
-    logo: '/patrocinadores/pat14.avif',
-  },
+  // {
+  //   nombre: 'Patrocinador 14',
+  //   logo: '/patrocinadores/pat14.avif',
+  // },
   {
     nombre: 'Patrocinador 15',
     logo: '/patrocinadores/pat15.avif',
@@ -78,12 +79,10 @@ const patrocinadores = [{
 ];
 
 import InitSection from '../components/InitSection.astro';
---- 
+---
 
 <section class="patrocinadores">
-
   <div class="patrocinadores-header">
-    
     <InitSection
       sub="GRACIAS POR SER PARTE"
       title="NUESTROS PATROCINADORES"
@@ -94,11 +93,7 @@ import InitSection from '../components/InitSection.astro';
   <div class="patrocinadores-grid">
     {patrocinadores.map((patrocinador) => (
       <div class="patrocinador-item">
-        <img
-          src={patrocinador.logo}
-          alt={patrocinador.nombre}
-          loading="lazy"
-        />
+        <img src={patrocinador.logo} alt={patrocinador.nombre} loading="lazy" />
       </div>
     ))}
   </div>
@@ -108,7 +103,6 @@ import InitSection from '../components/InitSection.astro';
     <p>GRACIAS POR APOYAR EL RODEO DEL DESIERTO</p>
     <span></span>
   </div>
-
 </section>
 
 <style>
@@ -153,10 +147,7 @@ import InitSection from '../components/InitSection.astro';
 
   .patrocinadores-grid {
     display: grid;
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(min(145px, 100%), 1fr)
-    );
+    grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
     align-items: center;
     gap: 25px;
     max-width: 1100px;
@@ -176,12 +167,9 @@ import InitSection from '../components/InitSection.astro';
   .patrocinador-item img {
     display: block;
     width: 100%;
-    max-width: 195px;
+    max-width: 295px;
     max-height: 95px;
     object-fit: contain;
-   
-  
-    
   }
 
   .patrocinador-item:hover img {
@@ -201,13 +189,9 @@ import InitSection from '../components/InitSection.astro';
   }
 
   .patrocinadores-footer span {
-    width: 55px;
+    width: 75px;
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      #bd772f
-    );
+    background: linear-gradient(90deg, transparent, #bd772f);
   }
 
   .patrocinadores-footer span:last-child {
@@ -247,7 +231,7 @@ import InitSection from '../components/InitSection.astro';
 
     .patrocinador-item img {
       max-width: 150px;
-      max-height: 95px;
+      max-height: 135px;
       filter: grayscale(0%);
       opacity: 1;
     }
